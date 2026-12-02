@@ -1,0 +1,769 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,array,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vtag}{\textup{\texttt{[verified calculation]}}}
+\newcommand{\ctag}{\textup{\texttt{[consistent]}}}
+\newcommand{\mtag}{\textup{\texttt{[model-dependent / speculative]}}}
+
+\title{Spinning Unruh-State Schwinger--Keldysh EFT for Non-Axisymmetric Kerr Horizon Decoherence and Rotating Dynamical Entropy}
+\author{Ronak Patel (Avon Labs)}
+\date{}
+\hypersetup{
+  pdfauthor={Ronak Patel (Avon Labs)},
+  pdftitle={Spinning Unruh-State Schwinger-Keldysh EFT for Non-Axisymmetric Kerr Horizon Decoherence and Rotating Dynamical Entropy}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A stationary quantum superposition carrying long-range scalar, electromagnetic, or gravitational multipole fields outside a black hole loses interferometric coherence at a constant rate due to the irreversible emission of soft entangling horizon quanta (the Danielson--Satishchandran--Wald effect). Prior analyses on rotating Kerr spacetimes restricted strictly to axisymmetric ($m = 0$) configurations on the symmetry axis, where the black hole Meissner effect extinguishes horizon decoherence at extremality ($a \to M$), while existing worldline Schwinger--Keldysh (SK) effective field theories and dynamical-entropy trade-off relations were restricted to non-rotating Schwarzschild black holes. In this paper we formulate the spinning Unruh-state SK worldline EFT and global past-horizon ($\mathcal{H}^-$) symplectic theory for arbitrary non-axisymmetric ($m \ne 0$) massless bosonic multipoles ($s \in \{0, 1, 2\}$, $\mu = 0$) held static outside the Kerr ergosphere ($r_0 > r_{\mathrm{ergo}}(\theta_0)$). First, we prove via Fej\'er kernel concentration along $\mathcal{H}^-$ and Wronskian scattering equivalence that each static laboratory multipole $m \ne 0$ probes the horizon KMS bath at the nonzero co-rotating Killing frequency $\tilde{\omega}|_{\omega = 0} = -m\Omega_H$, while past null infinity ($\mathcal{I}^-$) decouples from linear-in-$T$ decoherence for all radiative multipoles $\ell \ge 1$ outside $r_{\mathrm{ergo}}(\theta_0)$ (breaking down inside $r_{\mathrm{ergo}}$ via $\Omega_{\mathrm{lab}} > 0$ Larmor emission and at $s = \ell = 0$, $\chi = 1$ above $r_0 = (1+\sqrt{2})M$). Second, solving the static radial Teukolsky equation across all $s \in \{0, 1, 2\}$ and $a \in [0, M]$, we prove that Teukolsky--Starobinsky horizon norm factors cancel spin-weight dependence identically, yielding an $s$-universal modulation factor $\Upsilon_{\ell, m}(\chi)$ with smooth finite extremal plateaus ($\Upsilon_{1,\pm 1}(1) = \pi$, $\Upsilon_{2,\pm 1}(1) = \pi/4$, $\Upsilon_{2,\pm 2}(1) = 8\pi$), real NHEK Whittaker index $\tilde{\beta} = \ell + \frac{1}{2}$, an ideal on-axis orientational horizon polarizer for $s = 1$ dipoles, and reconciled $s = 2$ quadrupole rates with exact Fermi-frame clamping-strut accounting. Third, in near-extremal Kerr Schwarzian + $U(1)$ quantum mechanics, co-rotating $m > 0$ channels jump upward into the continuum ($E_f \simeq E_i + |m|/(2M) \gg E_{\mathrm{brk}}$), avoiding the Reissner--Nordstr\"om $SU(2)$ spin gap (while subleading $O(\epsilon_Q)$ rational shifts are shown to be model-dependent beyond minimal JT + $U(1)$ and subject to spontaneous superradiant spin-down). Fourth, combining Hollands--Wald--Zhang and Seraj rotating horizon shear/torque laws with symmetric bilinear stress-tensor expansion and smooth $C_0^\infty$ horizon windowing, we establish a $16\times$ tightened excess-variance thermodynamic uncertainty relation ($\ge 4/\langle\hat{N}_{\mathrm{ent}}\rangle > 4(1 - I/2)$ for symmetric pointers) and provide a unified generalized-entropy accounting for soft-horizon energetics across $m = 0$ and $m \ne 0$. Fifth, we prove an exact digamma reflection identity unifying the static and $\omega \to 0_+$ tidal dissipation expressions on the $2{+}1\mathrm{D}$ draining-bathtub acoustic vortex and obtain falsifiable laboratory BEC and superfluid-$^4\mathrm{He}$ decoherence benchmarks. All $96$ symbolic and $80$-digit numerical verification checks pass with zero skipped assertions.
+\end{abstract}
+
+\section{Introduction, Standing Hypotheses, and Summary of Main Results}\label{sec:intro}
+
+Danielson, Satishchandran, and Wald (DSW) \cite{DSW22,DSW23,DSW24} demonstrated that a Killing horizon acts as an unavoidable quantum environment: if an experimenter holds a matter system in a spatial or orientational superposition $\frac{1}{\sqrt{2}}(|L\rangle + |R\rangle)$ over proper/coordinate duration $T$ with distinct long-range electromagnetic ($s = 1$) or gravitational ($s = 2$) multipole moments, soft entangling horizon quanta record which-path information on the future horizon $\mathcal{H}^+$ even when the superposition is recombined adiabatically without radiating to future null infinity $\mathcal{I}^+$; see also \cite{DKSW25,DS25,WGDC24,BM24}. On rotating Kerr black holes, however, four fundamental theoretical gaps have remained open across the literature:
+
+\begin{enumerate}
+\item \emph{Off-axis and non-axisymmetric ($m \ne 0$) Kerr horizon decoherence.} Gralla and Wei \cite{GW23} derived exact horizon decohering fluxes on Kerr within an explicitly scoped axisymmetric ($m = 0$), on-axis ($\theta_0 = 0$) regime invariant under the horizon-generating Killing vector $\xi_H = \partial_t + \Omega_H \partial_\phi$ (\cite[\S IV, fn.]{GW23}), leaving the extension to off-axis and non-axisymmetric $\partial_t$-stationary ($m \ne 0$) multipoles open. On the symmetry axis with $m = 0$, the axisymmetric black hole Meissner effect \cite{Wald74,KLK75} expels static electromagnetic fields as $a \to M$, causing $\Gamma_{\mathrm{dec}}^{(m=0)} \propto (1 - \chi^2)^{\ell + 1/2} \to 0$ \cite[Eq.~(155)]{GW23}. Meanwhile, Kobayashi \cite{Kob26} formulated a closed-time-path (Schwinger--Keldysh, SK) worldline effective field theory for non-spinning ($S = 0$) Schwarzschild black holes, noting in \cite[\S\S2--3, App.~B]{Kob26} that extending to Kerr requires a spinning worldline CTP and matched superradiant response/noise without assuming an unphysical global Kerr Gibbs state \cite{KW91}.
+\item \emph{Spin-$s$ ($s = 0, 1, 2$) extremal continuity, covariant clamping struts, and NHEK weights.} Near the superradiant threshold $\omega \to m\Omega_H^{\mathrm{ext}} = \frac{m}{2M}$ on extremal Kerr, non-axisymmetric perturbations exhibit complex near-horizon extremal Kerr (NHEK) conformal weights $h = \frac{1}{2} + i b$ and log-periodic oscillations for $|m| \gtrsim 0.74\,\ell$ \cite{CGZ16}. Whether stationary ($\omega = 0$) $m \ne 0$ DSW decoherence across $s \in \{0, 1, 2\}$ suffers NHEK oscillatory breakdown, Gamma-function poles in Teukolsky--Starobinsky horizon conversions, or covariant stress-conservation ($\nabla_\mu \Delta T^{\mu\nu} = 0$) clamping-strut cancellations has not previously been established.
+\item \emph{Near-extremal Kerr Schwarzian quantum mechanics vs.\ Reissner--Nordstr\"om spin-gap cutoff.} On near-extremal Reissner--Nordstr\"om (RN) black holes below the breakdown scale $E_b = G/r_0^3$, Biggs and Trezzi \cite{BT26} proved that coupled Einstein--Maxwell $\ell = 1$ ($\Delta = 3$) decoherence vanishes identically for $E_i < E_b$ due to the $SU(2)$ rotational energy gap (contrasting test-Maxwell $\Delta = 2$ \cite{Li24} and gapless $\ell = 0$ scalars \cite{LMW25}), while flagging near-extremal Kerr in \cite[\S1, \emph{Generalizations}, fn.~5]{BT26} as open due to broken spherical symmetry and superradiance. Luo and Pando Zayas \cite{LPZ26} analyzed Hawking evaporation and absorption cross sections on near-extremal Kerr via minimal JT + $U(1)$ theory under $\omega_{\mathrm{eff}} r_0 \ll 1$, without addressing DSW decoherence or the UV throat validity of $|\tilde{\omega}| M = |m|/2 = O(1)$ static channels.
+\item \emph{Rotating dynamical horizon entropy, gravitational shear, and analogue vortex horizons.} Hollands, Wald, and Zhang (HWZ) \cite{HWZ24} and Seraj \cite{Ser26} established local dynamical horizon entropy and rotating Kerr shear/torque laws (see also \cite{VY24,VY25,MP26,KKFS26}), while Gallock-Yoshimura and Hasegawa \cite{GYH26} initiated a Schwarzschild matter-flux thermodynamic uncertainty relation (TUR) and Fahn and Pesci \cite{FP26} examined soft-horizon energetics ($\Delta E \ll T_H \ln 2$) relative to Clausius bounds. Extending these results to Kerr requires incorporating Hawking--Hartle rotational torque, second-order gravitational shear $\sigma_{AB}\sigma^{AB}$, and smooth finite-window UV regularization. In $2{+}1\mathrm{D}$ analogue gravity, Datta, Syu, and Lee \cite{DSL26} analyzed tidal response on the draining-bathtub vortex, contrasting the strict-static logarithmic coefficient $\nu_m^{(0)} = 0$ (\cite[Eq.~(6.13)]{DSL26}) with the nonzero $\omega \to 0_+$ dynamical limit (\cite[Eq.~(6.31)]{DSL26}).
+\end{enumerate}
+
+We address all four open questions within a unified, rigorously verified framework. Throughout the paper, every mathematical statement carries an explicit epistemic status tag: \vtag{} for exact analytical derivations cross-checked symbolically and to $60$--$80$ decimal digits in \texttt{verify.py}; \ctag{} for order-of-magnitude experimental realizations using physical parameter sets; and \mtag{} for subleading UV-sensitive effective-field-theory coefficients beyond minimal two-dimensional truncations.
+
+\subsection{Locked Conventions and Standing Hypotheses}\label{subsec:conventions}
+
+We work in metric signature $(-,+,+,+)$ and use geometric units $G = \hbar = c = k_B = 1$ in intermediate steps, restoring explicit SI / $[M, L, T, \Theta, Q]$ constants in all physical observables. In Boyer--Lindquist coordinates $(t, r, \theta, \phi)$, a Kerr black hole of physical mass $M_{\mathrm{phys}}$ ($r_g \equiv M \equiv G M_{\mathrm{phys}}/c^2$) and angular momentum $J_{\mathrm{phys}}$ ($a \equiv J_{\mathrm{phys}}/(M_{\mathrm{phys}} c)$, dimensionless spin $\chi \equiv a/M \in [0, 1]$) has metric
+\begin{equation}\label{eq:kerr-metric}
+  ds^2 = -\Big(1 - \frac{2Mr}{\Sigma}\Big) dt^2 - \frac{4Mar\sin^2\theta}{\Sigma} dt\,d\phi + \frac{\Sigma}{\Delta} dr^2 + \Sigma\,d\theta^2 + \frac{(r^2+a^2)^2 - \Delta a^2\sin^2\theta}{\Sigma}\sin^2\theta\,d\phi^2,
+\end{equation}
+where $\Sigma = r^2 + a^2\cos^2\theta$, $\Delta = r^2 - 2Mr + a^2 = (r - r_+)(r - r_-)$, $r_\pm = M(1 \pm \epsilon)$, $\epsilon \equiv \sqrt{1 - \chi^2}$, and $\delta \equiv r_+ - r_- = 2M\epsilon$. The outer-horizon angular velocity, surface gravity, Hawking temperature, area, and horizon-generating Killing vector are
+\begin{equation}\label{eq:kerr-thermo}
+  \Omega_H = \frac{a}{2M r_+} = \frac{\chi}{2M(1+\epsilon)}, \quad
+  \kappa = \frac{\sqrt{M^2-a^2}}{2M r_+} = \frac{\epsilon}{2M(1+\epsilon)}, \quad
+  T_H = \frac{\kappa}{2\pi}, \quad
+  \xi_H^\mu = (\partial_t)^\mu + \Omega_H (\partial_\phi)^\mu.
+\end{equation}
+Positive-frequency bulk modes evolve as $e^{-i\omega t + i m\phi}$ with forward Fourier convention $\tilde{f}(\omega) = \int_{-\infty}^\infty dt\, e^{+i\omega t} f(t)$, so retarded susceptibilities $\chi(\omega)$ are analytic in $\operatorname{Im}\omega > 0$. Define the horizon-corotating frequency and dimensionless superradiant ratio:
+\begin{equation}\label{eq:corotating-freq}
+  \tilde{\omega} \equiv \omega - m\Omega_H, \qquad
+  \gamma \equiv \frac{a m}{\delta} = \frac{m\Omega_H}{2\kappa} = \frac{m\chi}{2\sqrt{1 - \chi^2}}, \qquad
+  x_m(\chi) \equiv \frac{|m|\Omega_H}{2 T_H} = 2\pi |\gamma| = \frac{\pi |m|\chi}{\sqrt{1 - \chi^2}}.
+\end{equation}
+
+Electromagnetic ($s = 1$), scalar ($s = 0$), and gravitational ($s = 2$) couplings across SI, Gaussian/Gralla--Wei (\textrm{GW}) \cite{GW23}, Heaviside--Lorentz (\textrm{HL}) \cite{WGDC24}, Biggs--Maldacena/Biggs--Trezzi (\textrm{BM}) \cite{BM24,BT26}, canonical scalar ($\Box\phi = -\rho_{\mathrm{can}}$ vs.\ $\Box\phi = -4\pi\rho_{\mathrm{GW}}$), and symmetric trace-free (\textrm{STF}) quadrupole conventions \cite{Kob26} translate via
+\begin{equation}\label{eq:unit-crosswalk}
+  \frac{q_{\mathrm{SI}}^2}{4\pi\epsilon_0} = q_{\mathrm{GW}}^2 = \frac{q_{\mathrm{HL}}^2}{4\pi} = \frac{e^2 q_{\mathrm{BM}}^2}{4\pi}, \qquad
+  p_{\mathrm{can}} = 4\pi p_{\mathrm{GW}}, \qquad
+  \Delta Q_{ij}^{\mathrm{BM}} = 3 I_{a,ij} = 3 \Delta Q_{ij}^{\mathrm{STF}}.
+\end{equation}
+For an equal-weight superposition $\frac{1}{\sqrt{2}}(|L\rangle + |R\rangle)$ held over window $T \gg \mathcal{T}_{\mathrm{sw}}$, interferometric visibility decays as
+\begin{equation}\label{eq:rate-crosswalk}
+  \mathcal{V}(T) \equiv \left|\frac{\rho_{LR}(T)}{\rho_{LR}(0)}\right| = |\langle\Psi_L|\Psi_R\rangle| = \exp\!\left(-\frac{1}{2}\langle\hat{N}_{\mathrm{ent}}\rangle\right) = \exp(-\Gamma_{\mathrm{dec}} T),
+\end{equation}
+giving $\Gamma_{\mathrm{dec}} = \Gamma_{\mathrm{GW}} = \Gamma_{\mathrm{BT}} = \Gamma_{\mathrm{WGDC}} = 2\Gamma_{\mathrm{BM}} = \frac{1}{2}\Gamma_{\mathrm{Li}} = 2\Gamma_{\mathrm{LMW}} = \frac{1}{2} C_{\mathrm{axis}}\kappa = \frac{\langle\hat{N}_{\mathrm{ent}}\rangle}{2T}$.
+
+\begin{definition}[Standing Physical Hypotheses \textbf{(H1)}]\label{def:hypotheses}
+All theorems on $3{+}1\mathrm{D}$ Kerr spacetimes in \S\S\ref{sec:pillar1}--\ref{sec:pillar4} enforce three standing hypotheses:
+\begin{enumerate}
+\item \emph{Massless bosonic fields ($\mu = 0$):} All mediating perturbations ($s \in \{0, 1, 2\}$) have strictly zero rest mass, $\mu = 0$. By Press--Teukolsky \cite{PT73} and Whiting's mode-stability theorem \cite{Whi89}, massless Kerr perturbations admit no exponentially growing quasi-bound superradiant instabilities; massive fields ($\mu > 0$) are explicitly excluded because hydrogenic bound states trigger black-hole bomb instabilities and alter $1/r$ multipole falloff.
+\item \emph{Unruh quantum state and $\chi \to 1^-$ limiting sequence:} On any sub-extremal Kerr exterior ($0 \le \chi < 1$, $r \ge r_+$), the Kay--Wald theorem \cite{KW91} forbids any globally Hadamard $\xi_H$-invariant Hartle--Hawking state because $\xi_H$ turns spacelike outside the speed-of-light surface. We work in the globally Hadamard \emph{Unruh state} $|U\rangle \cong |\omega_{\mathcal{H}^-}\rangle \otimes |\omega_{\mathcal{I}^-}\rangle$ \cite{Unr76,DMP11,CO12,KKFS26}: past-horizon modes on $\mathcal{H}^-_R$ are KMS at inverse temperature $\beta_H = 2\pi/\kappa$ with respect to $\xi_H$, while incoming modes on $\mathcal{I}^-$ are in the zero-temperature positive-frequency vacuum with respect to $\partial_t$. Because strictly extremal Kerr ($\chi = 1$, $\kappa = 0$) lacks a bifurcate Killing horizon \cite[\S IV]{GW23}, extremal Unruh observables are defined as the $\chi \to 1^-$ limiting sequence (coinciding at $\chi = 1$ with the zero-temperature past-horizon vacuum).
+\item \emph{Static apparatus strictly outside the ergosphere:} The localized interferometer is held stationary along Boyer--Lindquist $\partial_t$ at $(r_0, \theta_0, \phi_0)$ strictly outside the ergosphere,
+\begin{equation}\label{eq:ergo-cond}
+  r_0 > r_{\mathrm{ergo}}(\theta_0) \equiv M + \sqrt{M^2 - a^2\cos^2\theta_0},
+\end{equation}
+where $g_{tt}(r_0, \theta_0) = -\big(1 - \frac{2Mr_0}{\Sigma_0}\big) < 0$ is strictly timelike (note $r_{\mathrm{ergo}}(0) = r_+$ on the symmetry axis, whereas $r_{\mathrm{ergo}}(\pi/2) = 2M > r_+$ on the equator). Branches are split and recombined smoothly over $\mathcal{T}_{\mathrm{sw}}$ around a plateau $t \in [-T/2, T/2]$ satisfying $T \gg \max\big(\mathcal{T}_{\mathrm{sw}},\allowbreak\, r_0,\allowbreak\, \kappa^{-1},\allowbreak\, (|m|\Omega_H)^{-1}\big)$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Explicit Credit to Classical Prior Art vs.\ Quantum Results]\label{rem:prior-art}
+Classical rotational energy/angular-momentum extraction and static horizon tidal torque $\dot{J}_{\mathcal{H}} \propto m\Omega_H$ were discovered by Hawking and Hartle \cite{HH72} and Teukolsky and Press \cite{TP74}; low-frequency spin-$s$ Kerr absorption probabilities were derived by Page \cite{Pag76}; non-axisymmetric horizon penetration vs.\ axisymmetric Meissner expulsion of stationary EM fields at $a = M$ was found by Bi\v{c}\'ak and Jani\v{s} \cite{BJ85}; and classical static Kerr tidal Love numbers and dissipative worldline operators were analyzed by Goldberger, Li, and Rothstein \cite{GLR20}, Charalambous, Dubovsky, and Ivanov \cite{CDI21}, Chia \cite{Chi21}, and Le~Tiec and Casals \cite{LTC21}. None of these classical works constructed the Unruh-state SK quantum influence functional, established global $\mathcal{H}^-$ Fej\'er concentration at $|\tilde{\omega}| = |m|\Omega_H$, derived non-axisymmetric DSW visibility decoherence rates, or linked rotating horizon shear/torque fluctuations to quantum decoherence.
+\end{remark}
+
+\subsection{Status and Limitations}\label{subsec:status-limitations}
+
+\begin{enumerate}
+\item \emph{Symbolic and numerical verification scope:} All derivations and quantitative checks rest on symbolic computer-algebra (\texttt{SymPy}) and high-precision (\texttt{mpmath}/\texttt{SciPy}) numerical verification (\texttt{verify.py}) within the stated linearized semiclassical QFT, spinning worldline EFT, minimal JT + $U(1)$, and linearized $2{+}1\mathrm{D}$ hydrodynamic models under Hypotheses~\textbf{(H1)}.
+\item \emph{Pre-review status and external convention comparisons:} This manuscript is a pre-review technical report and \textbf{has not been peer reviewed}; all external primary-source comparisons (Appendix~\ref{app:comparisons}) reflect evaluations under our locked conventions (\S\ref{subsec:conventions}) and are flagged for the respective authors' confirmation.
+\item \emph{Physical and EFT regime boundaries:} Subleading $O(\epsilon_Q)$ and $O(\epsilon_Q^2)$ near-extremal Kerr coefficients are explicitly model-dependent (\mtag, Theorem~\ref{thm:schwarzian-kerr}(3)) and coexist with spontaneous superradiant spin-down ($\tau_{\mathrm{SR}} \ll E_{\mathrm{brk}}^{-1}$); astrophysical Kerr DSW rates (Table~\ref{tab:astro-a}) lie far below ambient environmental dephasing; and $2{+}1\mathrm{D}$ acoustic experiments (Table~\ref{tab:lab-b}) require subtracting spin-independent ambient thermal phonon backgrounds ($T_{\mathrm{amb}} \gg T_H^{\mathrm{ac}}$) and operating above the healing length $\xi_{\mathrm{heal}}$.
+\end{enumerate}
+
+\section{Global--Local Unruh Equivalence and Spinning SK Worldline EFT}\label{sec:pillar1}
+
+We begin by extending Gralla and Wei's explicitly scoped $\xi_H$-invariant on-axis regime \cite[\S IV, fn.]{GW23} on $\mathcal{H}^-$ to arbitrary $\partial_t$-stationary $m \ne 0$ multipoles (\texttt{verify.py}, \texttt{M4\_Superradiance :: Fejer\_H\_minus\_concentration\_at\_m\_OmegaH}) and proving exact equivalence with a spinning Unruh-state SK worldline EFT.
+
+\begin{theorem}[Global $\mathcal{H}^-$ Symplectic Flux and Non-Axisymmetric Fej\'er Concentration \vtag]\label{thm:global-flux}
+Assume Hypotheses~\textbf{(H1)}, and let $\Delta\Phi = \Phi_R - \Phi_L$ be the classical difference field (for $s = 0$ scalar $\Delta\phi_{\mathrm{GW}}$, $s = 1$ gauge potential $\Delta A_\mu^{\mathrm{GW}}$ in horizon-null gauge $\Delta A_u|_{\mathcal{H}^-} = 0$, or $s = 2$ metric perturbation $\Delta h_{\mu\nu}$ in horizon-null traceless gauge $\Delta h_{u\mu}|_{\mathcal{H}^-} = 0 = q^{AB}\Delta h_{AB}|_{\mathcal{H}^-}$) sourced by a $\partial_t$-stationary branch difference held over $t \in [-T/2, T/2]$.
+\begin{enumerate}
+\item \emph{Co-rotating azimuthal sweep on $\mathcal{H}^-$:} In outgoing Kerr coordinates $(u, r, \theta, \psi^-)$ regular on $\mathcal{H}^-_E$ ($du = dt - \frac{r^2+a^2}{\Delta} dr$, $d\psi^- = d\phi - \frac{a}{\Delta} dr$) with generator-comoving angle $\bar{\phi} \equiv \psi^- - \Omega_H u$ ($\xi_H|_{\mathcal{H}^-_E} = \partial_u|_{\theta, \bar{\phi}}$), the plateau field decomposes as
+\begin{equation}\label{eq:hminus-sweep}
+  \Delta\Phi\big|_{\mathcal{H}^-_E}(u, \theta, \bar{\phi}) \simeq w_T(u) \sum_{m=-\infty}^{\infty} \widehat{\Delta\Phi}_m(\theta)\, e^{i m\bar{\phi}}\, e^{+i m\Omega_H u},
+\end{equation}
+so each static Boyer--Lindquist harmonic $m \ne 0$ oscillates along $\mathcal{H}^-$ at Killing frequency $\omega_K = -m\Omega_H = \tilde{\omega}|_{\omega = 0}$.
+\item \emph{Fej\'er concentration and $m$-summed entangling particle number:} With cross-section element $dS = (r_+^2 + a^2)\sin\theta\, d\theta\, d\bar{\phi}$ on $\mathcal{B} \cong S^2$, the past-horizon entangling particle number is
+\begin{equation}\label{eq:nent-hminus}
+  \langle\hat{N}_{\mathrm{ent}}\rangle_{\mathcal{H}^-} = T \sum_{m=-\infty}^{\infty} C_m^{(s)}\, \pi |m|\Omega_H \coth\!\left(\frac{\pi |m|\Omega_H}{\kappa}\right) + O(T^0),
+\end{equation}
+understood at $m = 0$ via $\lim_{\nu \to 0} \nu\coth(\nu/\kappa) = \kappa$ (recovering $C_0^{(s)}\kappa T$), where $C_{-m}^{(s)} = C_m^{(s)} \ge 0$ are given by
+\begin{align}
+  C_m^{(s=0)} &= \frac{1}{\pi}\int_{\mathcal{B}} dS\, \big|\widehat{\Delta\phi}_m\big|^2, \label{eq:Cm-s0}\\
+  C_m^{(s=1)} &= \frac{1}{4\pi^2}\int_{\mathcal{B}} dS\, q^{AB}\, \overline{\widehat{\Delta A}_{m,A}^{\mathrm{GW}}}\, \widehat{\Delta A}_{m,B}^{\mathrm{GW}}, \label{eq:Cm-s1}\\
+  C_m^{(s=2)} &= \frac{1}{32\pi^2 G}\int_{\mathcal{B}} dS\, q^{AC} q^{BD}\, \overline{\widehat{\Delta h}_{m,AB}}\, \widehat{\Delta h}_{m,CD}. \label{eq:Cm-s2}
+\end{align}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Along $\mathcal{H}^-_E$, $\psi^- = \bar{\phi} + \Omega_H u$. Inside the plateau window $w_T(u)$ of length $T$ (smoothed over $\mathcal{T}_{\mathrm{sw}} \ll T$), a $\partial_t$-stationary solution depends on $(u, \psi^-)$ solely through $\psi^- = \bar{\phi} + \Omega_H u$, giving \eqref{eq:hminus-sweep}. Its Killing-time Fourier transform is $\widetilde{\Delta\Phi}(\tilde{\omega}, \theta, \bar{\phi}) = \sum_m \widehat{\Delta\Phi}_m(\theta) e^{i m\bar{\phi}} \tilde{w}_T(\tilde{\omega} + m\Omega_H)$, where $\frac{1}{2\pi}|\tilde{w}_T(\tilde{\omega} + m\Omega_H)|^2 \to T\,\delta(\tilde{\omega} + m\Omega_H)$ in the sense of Fej\'er's theorem because $\tilde{\omega}\coth(\pi\tilde{\omega}/\kappa)$ is real-analytic and strictly positive on all of $\R$. Orthogonality $\int_0^{2\pi} d\bar{\phi}\, e^{i(m-m')\bar{\phi}} = 2\pi\delta_{mm'}$ and $(-m\Omega_H)\coth(-\pi m\Omega_H/\kappa) = +|m|\Omega_H \coth(\pi|m|\Omega_H/\kappa)$ in the Unruh KMS norm \cite[Eq.~(69)]{GW23} yield \eqref{eq:nent-hminus}. For the prefactors: canonical scalars have null-horizon kinetic density $\sqrt{q}\,\partial_U\phi\,\partial_V\phi$ (\eqref{eq:Cm-s0}, prefactor $1/\pi$); Gaussian Maxwell has $\frac{1}{4\pi}\sqrt{q}\,q^{AB}\partial_U A_A \partial_V A_B$ (under our Killing-time Fourier normalization matching \cite[Eq.~(142)]{GW23}, we obtain $\frac{1}{4\pi^2}$ in \eqref{eq:Cm-s1} without the additional $\frac{1}{2\pi}$ factor in \cite[Eq.~(138)]{GW23}, a normalization comparison flagged for the authors' confirmation; \texttt{verify.py}, \texttt{M1\_Crosswalk :: EM\_far\_GW\_eq\_FP}); and expanding the Einstein--Hilbert density $\frac{\sqrt{-g} R}{16\pi G}$ to quadratic order around $ds^2 = -dU\,dV + (q_{AB} + h_{AB}) dx^A dx^B$ ($q^{AB} h_{AB} = 0$) and integrating $\partial_U\partial_V$ by parts yields $\mathcal{L}_{\mathrm{EH}}^{(2)} = \frac{1}{32\pi G}\sqrt{q}\, q^{AC} q^{BD} \partial_U h_{AB} \partial_V h_{CD}$, giving $\frac{1}{32\pi^2 G}$ in \eqref{eq:Cm-s2} (verified symbolically in \texttt{verify.py}, \texttt{M1\_Crosswalk}).
+\end{proof}
+
+\begin{proposition}[$\mathcal{I}^-$ Decoupling for $\ell \ge 1$ Outside $r_{\mathrm{ergo}}(\theta_0)$ and Sharp Domain Boundaries \vtag]\label{prop:scri-decoupling}
+Under Hypotheses~\textbf{(H1)}, for any branch-difference source with zero net monopole difference ($\Delta Q_{\mathrm{mono}} = 0$, $\Delta M_{\mathrm{ADM}} = 0$, i.e., pure radiative multipoles $\ell \ge 1$ across $s \in \{0, 1, 2\}$) held $\partial_t$-stationary strictly \emph{outside the ergosphere} $r_0 > r_{\mathrm{ergo}}(\theta_0)$ and switched smoothly over $\mathcal{T}_{\mathrm{sw}}$:
+\begin{equation}\label{eq:scri-zero}
+  \langle\hat{N}_{\mathrm{ent}}^{(\ell \ge 1)}\rangle_{\mathcal{I}^-} = O\!\left(\Big(\frac{r_0}{\mathcal{T}_{\mathrm{sw}}}\Big)^{2\ell + 2}\right) + O(T^{-2\ell}) \quad \Longrightarrow \quad \lim_{T\to\infty} \frac{1}{T}\langle\hat{N}_{\mathrm{ent}}^{(\ell \ge 1)}\rangle_{\mathcal{I}^-} = 0.
+\end{equation}
+Conversely, $\mathcal{I}^-$ decoupling fails when either hypothesis $\ell \ge 1$ or $r_0 > r_{\mathrm{ergo}}(\theta_0)$ is relaxed:
+\begin{enumerate}
+\item \emph{Ergosphere failure ($r_+ < r_0 < r_{\mathrm{ergo}}(\theta_0)$):} Inside $r_{\mathrm{ergo}}(\theta_0)$, $g_{tt} > 0$ is spacelike, restricting every timelike stationary laboratory congruence $\partial_t + \Omega_{\mathrm{lab}}\partial_\phi$ to $\Omega_{\mathrm{lab}} \in (\Omega_{\min}, \Omega_{\max})$ with $\Omega_{\min} > 0$. Hence any $m \ne 0$ multipole oscillates at $\mathcal{I}^-$ at nonzero laboratory frequency $\omega_\infty = m\Omega_{\mathrm{lab}} \ne 0$, exciting linear-in-$T$ Larmor/synchrotron emission to infinity.
+\item \emph{Scalar monopole ($s = 0, \ell = 0$) crossover at $\chi = 1$:} For $\Delta q_{\mathrm{GW}} \ne 0$ at $\chi = 1$ ($m = 0$, $\kappa = 0$), both $\mathcal{H}^-$ and $\mathcal{I}^-$ grow logarithmically as $2 C_{\mathrm{KG}}\ln(T/\mathcal{T}_{\mathrm{sw}})$ and $2 C_\infty\ln(T/\mathcal{T}_{\mathrm{sw}})$ \cite[Eqs.~(113)--(114)]{GW23}, with $C_{\mathrm{KG}} = \frac{8(\Delta q_{\mathrm{GW}})^2 M^2}{r_0^2 + M^2}$ and $C_\infty = 4(\Delta q_{\mathrm{GW}})^2\big(1 - \frac{2Mr_0}{r_0^2 + M^2}\big)$; thus $C_\infty > C_{\mathrm{KG}}$ for all $r_0 > (1 + \sqrt{2})M \approx 2.41421M$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Outside $r_{\mathrm{ergo}}(\theta_0)$, $\partial_t$ is timelike ($\Omega_{\mathrm{lab}} = 0$) and coincides asymptotically with advanced Bondi time on $\mathcal{I}^-$ ($g_{t\phi}/g_{\phi\phi} = O(r^{-3}) \to 0$). A $\partial_t$-static multipole $\ell \ge 1$ has Fourier profile $\Delta\tilde{J}_{\ell m}(\omega) \propto \frac{\sin(\omega T/2)}{\omega}\hat{\chi}_{\mathrm{sw}}(\omega\mathcal{T}_{\mathrm{sw}})$ centered at $\omega = 0$ and radiative amplitude $\mathcal{A}_{\ell m}^{\mathcal{I}^-}(\omega) \propto \omega^\ell \Delta\tilde{J}_{\ell m}(\omega)$ as $\omega r_0 \to 0$. In the $T_{\mathcal{I}^-} = 0$ vacuum state (weight $\Theta(\omega)\omega$), $\langle\hat{N}_{\mathrm{ent}}^{(\ell \ge 1)}\rangle_{\mathcal{I}^-} \propto \int_0^\infty d\omega\, \omega^{2\ell - 1}\sin^2(\omega T/2)|\hat{\chi}_{\mathrm{sw}}(\omega\mathcal{T}_{\mathrm{sw}})|^2$; since $2\ell - 1 \ge 1 > -1$, writing $\sin^2(\omega T/2) = \frac{1}{2}(1 - \cos\omega T)$ and integrating by parts $2\ell$ times yields \eqref{eq:scri-zero}. Inside $r_{\mathrm{ergo}}$, $g_{tt} + 2g_{t\phi}\Omega_{\mathrm{lab}} + g_{\phi\phi}\Omega_{\mathrm{lab}}^2 < 0$ with $g_{tt} > 0$, $g_{t\phi} < 0$ forces $\Omega_{\min} = (-g_{t\phi} - \sqrt{g_{t\phi}^2 - g_{tt}g_{\phi\phi}})/g_{\phi\phi} > 0$ (e.g., at $\chi = 0.9, \theta_0 = \pi/2, r_0 = 1.7M \in (1.43589M, 2M)$, $g_{tt} = 0.176471 > 0$ and $\Omega_{\mathrm{lab}} M \in (0.109845, 0.345275)$), shifting the $\mathcal{I}^-$ peak to $\omega_\infty = m\Omega_{\mathrm{lab}} \ne 0$ where $(\omega_\infty)^{2\ell+1} T > 0$. Finally, solving $4\big(1 - \frac{2Mr_0}{r_0^2+M^2}\big) > \frac{8M^2}{r_0^2+M^2}$ gives $r_0^2 - 2Mr_0 - M^2 > 0$, i.e.\ $r_0 > (1 + \sqrt{2})M$ (at $r_0 = 5M$, $C_\infty/(\Delta q_{\mathrm{GW}})^2 = 2.4615385 > C_{\mathrm{KG}}/(\Delta q_{\mathrm{GW}})^2 = 0.30769231$; \texttt{verify.py}, \texttt{M2\_Domain}).
+\end{proof}
+
+\begin{theorem}[Spinning Unruh-State Worldline SK EFT and Exact Static FDT \vtag]\label{thm:sk-eft}
+Under Hypotheses~\textbf{(H1)}, consider a static apparatus at $\mathbf{x}_0 = (r_0, \theta_0, \phi_0)$ with $r_0 > r_{\mathrm{ergo}}(\theta_0)$, coupled linearly in the worldline EFT to a massless spin-$s$ field ($s \in \{0, 1, 2\}$, $\ell \ge \max(1, s)$) via $S_{\mathrm{int}} = \int dt \sum_{\ell, m} \mathcal{X}_{\ell m}^*(t)\, \hat{\mathcal{O}}_{\ell m}^{(s)}(t)$.
+\begin{enumerate}
+\item \emph{Exact static spheroidal collapse:} Axial symmetry diagonalizes $\chi_{(\ell,m),(\ell',m')}^{(s)}(\omega)$ in $m$, and at $\omega = 0$ the spheroidal parameter $c_{\mathrm{sph}} = a\omega = 0$ vanishes identically across all $\chi \in [0, 1]$. Hence ${}_s S_{\ell m}(\theta; 0) \equiv {}_s Y_{\ell m}(\theta, 0)$, $K_{\ell m s}(0) = \ell(\ell + 1) - s(s + 1)$, and $\chi_{(\ell,m),(\ell',m')}^{(s)}(0) = \delta_{\ell\ell'}\delta_{mm'}\chi_{(\ell,m)}^{(s)}(0)$.
+\item \emph{Mode-resolved Unruh FDT and superradiant sign cancellation:} Both the global $\mathcal{H}^-$ formula \eqref{eq:nent-hminus} and the local worldline CTP influence action \cite[Eqs.~(2.16), (2.21), (4.18)]{Kob26} yield $\Gamma_{\mathrm{dec}} = \sum_{\ell, m} \mathcal{N}_{(\ell,m)}^{(s)}(0) |\Delta\mathcal{X}_{\ell m}|^2$ with identical static noise kernel
+\begin{equation}\label{eq:unruh-fdt}
+  \mathcal{N}_{(\ell,m)}^{(s)}(0) = \frac{1}{2}\coth\!\big(x_m(\chi)\big)\, \big|\operatorname{Im}\chi_{(\ell,m)}^{(s)}(0)\big| > 0, \qquad x_m(\chi) = \frac{\pi |m|\chi}{\sqrt{1 - \chi^2}},
+\end{equation}
+understood at $m = 0$ as $T_H \partial_\omega \operatorname{Im}\chi_{(\ell,0)}^{(s)}(0) > 0$. For $m \ne 0$ and $\chi > 0$, horizon passivity $\operatorname{Im}\chi_{(\ell,m)}^{(s)}(0) = -\tilde{\gamma}_{(\ell,m)}^{(s)}(0)\, m\Omega_H$ and the KMS factor $\coth(\tilde{\omega}/(2T_H))|_{\omega=0} = -\coth(m\Omega_H/(2T_H))$ share the sign $-\operatorname{sgn}(m\Omega_H)$, so their product is strictly positive and satisfies Wightman/Lindblad positivity $\mathcal{N}(\omega) - |\operatorname{Im}\chi(\omega)| \ge 0$ across all frequencies.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Expanding $\hat{\Phi}$ in the complete exterior scattering basis $\{\Phi_{\omega\ell m}^{\mathrm{up}}, \Phi_{\omega\ell m}^{\mathrm{in}}\}$ decomposes the Unruh symmetric Wightman kernel into $G_{rr}^{(\ell,m)}(\omega)|_{|U\rangle} = \coth\!\big(\frac{\omega - m\Omega_H}{2T_H}\big)\rho_{\ell m}^{\mathcal{H}}(\omega) + \operatorname{sgn}(\omega)\rho_{\ell m}^{\mathcal{I}}(\omega)$, while the commutator spectral density is $\operatorname{Im} G_R^{(\ell,m)}(\omega) = \rho_{\ell m}^{\mathcal{H}}(\omega) + \rho_{\ell m}^{\mathcal{I}}(\omega)$. By Proposition~\ref{prop:scri-decoupling}, $\rho_{\ell m}^{\mathcal{I}}(\omega) = O(\omega^{2\ell+1})$ for $\ell \ge \max(1, s)$, so $\lim_{\omega \to 0}\operatorname{sgn}(\omega)\rho_{\ell m}^{\mathcal{I}}(\omega) = 0$ and $\rho_{\ell m}^{\mathcal{H}}(0) = \operatorname{Im} G_R^{(\ell,m)}(0)$. Radial Wronskian conservation from $r_0$ to $r_+$ equates $\rho_{\ell m}^{\mathcal{H}}(r_0, r_0; 0)|\Delta\mathcal{X}_{\ell m}|^2$ to $\frac{1}{2}\pi|m|\Omega_H C_{m,\ell}^{(s)}$, matching $\frac{1}{2T}\langle\hat{N}_{\mathrm{ent}}\rangle_{\mathcal{H}^-}$ in Theorem~\ref{thm:global-flux} identically. Positivity $\mathcal{N}(\omega) - |\operatorname{Im}\chi(\omega)| \ge 0$ follows from $|\coth y| \ge 1$ on $\mathcal{H}^-$ and $|\operatorname{sgn}\omega| = 1$ on $\mathcal{I}^-$ (verified across $336$ grid points in \texttt{verify.py}, \texttt{M4\_Positivity}).
+\end{proof}
+
+\section{Exact Kerr DSW Rates (\texorpdfstring{$s = 0, 1, 2$}{s = 0, 1, 2}), Orientational Polarizer, and Quadrupole Reconciliation}\label{sec:pillar2}
+
+At $\omega = 0$, setting $x \equiv \frac{r - r_+}{\delta} \in [0, \infty)$, $z \equiv \frac{x}{x+1}$, and $u \equiv \frac{1}{x+1} = \frac{\delta}{r - r_-}$ puts Teukolsky's master radial equation \cite{Teu73} for $s \in \{0, 1, 2\}$ into exact Gauss hypergeometric form across all $r \in [r_+, \infty)$:
+\begin{equation}\label{eq:static-teukolsky}
+  x(x + 1)\frac{d^2 R_s}{dx^2} + (s + 1)(2x + 1)\frac{dR_s}{dx} + \left[\frac{\gamma(\gamma + i s)}{x} - \frac{\gamma(\gamma - i s)}{x + 1} - (\ell - s)(\ell + s + 1)\right] R_s(x) = 0.
+\end{equation}
+
+\begin{theorem}[Static Radial Teukolsky Basis, Starobinsky Cancellation, and Universal $\Upsilon_{\ell,m}(\chi)$ \vtag]\label{thm:teukolsky-static}
+Under Hypotheses~\textbf{(H1)}, for every $s \in \{0, 1, 2\}$, $\ell \ge \max(1, s)$, $m \in \{-\ell, \dots, \ell\}$, and $0 \le \chi < 1$:
+\begin{enumerate}
+\item \emph{Exact basis and $m = 0$ regularity:} The $\mathcal{H}^+$-ingoing solution (regularized uniformly across $m = 0$, $s \in \{1, 2\}$ via $\tilde{R}_s^{\mathrm{in}} \equiv R_s^{\mathrm{in}}/\Gamma(1 - s + 2i\gamma)$) and spatial-infinity decaying solution are
+\begin{align}
+  \tilde{R}_s^{\mathrm{in}}(x) &= x^{-s + i\gamma}(x + 1)^{-s - i\gamma} \sum_{k=0}^{\ell + s} \frac{(-\ell - s)_k\, (\ell - s + 1)_k}{\Gamma(1 - s + k + 2i\gamma)\, k!}(-x)^k, \label{eq:Rin-tilde}\\
+  R_s^{\mathrm{up}}(x) &= z^{-s + i\gamma} u^{\ell + s + 1}\, {}_2F_1(\ell + 1 + 2i\gamma,\, \ell - s + 1;\, 2\ell + 2;\, u), \label{eq:Rup-exact}\\
+  \tilde{\mathcal{W}}_s^{(r)} &\equiv \Delta^{s+1}\big(\tilde{R}_s^{\mathrm{in}}\partial_r R_s^{\mathrm{up}} - R_s^{\mathrm{up}}\partial_r \tilde{R}_s^{\mathrm{in}}\big) = -\delta^{2s+1}\frac{\Gamma(2\ell+2)}{\Gamma(\ell+1+2i\gamma)\,\Gamma(\ell-s+1)}. \label{eq:wronskian-static}
+\end{align}
+\item \emph{Zero conservative Love number and dissipative response:} Analytic continuation $\ell \to \ell_\C \in \C$ in Gauss's connection formula yields $\operatorname{Re} k_{\ell m}^{(s)}(0) = 0$ and purely imaginary static tidal response
+\begin{equation}\label{eq:klm-static}
+  k_{\ell m}^{(s)}(0) = i\,(-1)^{1 - s}\frac{(\ell - s)!\, (\ell + s)!}{2\,(2\ell)!\, (2\ell + 1)!}\, (2M m\chi)\, (4M^2)^\ell \prod_{j=1}^{\ell}\big(j^2(1 - \chi^2) + m^2\chi^2\big).
+\end{equation}
+\item \emph{Spin-weight-independent ($s$-universal) Kerr modulation factor:} In $|\mathcal{W}_s^{(r)}|^{-2}$, the spin-dependent factor $|\Gamma(1 - s + 2i\gamma)/\Gamma(1 + 2i\gamma)|^{-2} = \prod_{k=0}^{s-1}(k^2 + 4\gamma^2)$ cancels identically against the Teukolsky--Press \cite[Eq.~(4.19)]{TP74} horizon energy-norm conversion factor (matching \cite[Eq.~(16)]{Pag76} and \cite[Eqs.~(4.28), (4.72), (4.77)]{LPZ26}). Combining $|\Gamma(\ell + 1 + 2i\gamma)|^2$ with $\coth(2\pi|\gamma|)$ in \eqref{eq:unruh-fdt} gives for all $s \in \{0, 1, 2\}$:
+\begin{equation}\label{eq:upsilon-universal}
+  \Upsilon_{\ell, m}(\chi) \equiv \frac{\mathcal{N}_{(\ell,m)}^{(s)}(0; \chi)}{\mathcal{N}_{(\ell,m)}^{(s)}(0; 0)} = \begin{cases}
+    (1 - \chi^2)^{\ell + 1/2}, & m = 0, \\[6pt]
+    \dfrac{\pi |m|\chi}{(\ell!)^2}\, \coth\!\left(\dfrac{\pi |m|\chi}{\sqrt{1 - \chi^2}}\right) \prod_{j=1}^{\ell}\big(j^2(1 - \chi^2) + m^2\chi^2\big), & m \ne 0.
+  \end{cases}
+\end{equation}
+In particular, $\Upsilon_{\ell, 0}(1) = 0$, whereas $\Upsilon_{\ell, m \ne 0}(1) = \frac{\pi |m|^{2\ell + 1}}{(\ell!)^2} > 0$: specifically $\Upsilon_{1, \pm 1}(1) = \pi$, $\Upsilon_{2, \pm 1}(1) = \frac{\pi}{4}$, and $\Upsilon_{2, \pm 2}(1) = 8\pi$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Direct substitution verifies \eqref{eq:Rin-tilde}--\eqref{eq:Rup-exact}; at $m = 0$ ($\gamma = 0$) and $s \in \{1, 2\}$, $1/\Gamma(1 - s + k) = 0$ for $0 \le k \le s - 1$, leaving a regular polynomial sum over $s \le k \le \ell + s$ solving \eqref{eq:static-teukolsky} with zero logarithmic singularity (ODE residual $2.159 \times 10^{-78}$ in \texttt{verify.py}, \texttt{M2\_Analytics}). Evaluating $\tilde{\mathcal{W}}_s^{(r)}$ as $u \to 0$ fixes the Wronskian. In Gauss's connection formula for ${}_2F_1(-\ell_\C - s, \ell_\C - s + 1; 1 - s + 2i\gamma; -x)$, $(1 - s + 2i\gamma) - (\ell_\C - s + 1) = -\ell_\C + 2i\gamma$ is independent of $s$; sending $\ell_\C \to \ell \in \Z_{\ge 1}$ uses $\Gamma(\ell + 1 + 2i\gamma)/\Gamma(-\ell + 2i\gamma) = (-1)^\ell (2i\gamma)\prod_{j=1}^\ell (j^2 + 4\gamma^2)$, which is purely imaginary, proving $\operatorname{Re} k_{\ell m}^{(s)}(0) = 0$ and \eqref{eq:klm-static} (verified across $70$ Chebyshev ODE solves to $4.6643 \times 10^{-82}$ in \texttt{verify.py}, \texttt{M2\_StaticODE}). Finally, $|\Gamma(\ell + 1 + 2i\gamma)/\Gamma(1 + 2i\gamma)|^2 = \prod_{j=1}^\ell (j^2 + 4\gamma^2)$ and $\delta^{2\ell+1}(2\gamma)\coth(2\pi\gamma)\prod_{j=1}^\ell (j^2 + 4\gamma^2) = (2M)^{2\ell+1} |m|\chi \coth(\pi|m|\chi/\epsilon)\prod_{j=1}^\ell (j^2\epsilon^2 + m^2\chi^2)$; dividing by its $\chi \to 0$ limit $(2M)^{2\ell+1}(\ell!)^2/\pi$ yields \eqref{eq:upsilon-universal}.
+\end{proof}
+
+For a localized dipole $\vec{p}$ at $(r_0, \theta_0, \phi_0)$ ($r_0 \gg M$), define $\Delta\vec{F}(\vec{p}) \equiv \frac{3(\vec{p}\cdot\hat{r}_0)\hat{r}_0 - \vec{p}}{r_0^3}$, with spin-axis component $\Delta F_z$ and transverse norm $|\Delta\vec{F}_\perp|^2 = (\Delta F_x)^2 + (\Delta F_y)^2$.
+
+\begin{proposition}[$s = 0$ Scalar Kerr Series and Closed-Form Dipole Rate \vtag]\label{prop:scalar-kerr}
+Under Hypotheses~\textbf{(H1)}, a point scalar source $S_{\mathrm{int}} = 4\pi \int d\tau\, q_{\mathrm{GW}}(\tau)\phi(x(\tau))$ held at $(r_0, \theta_0, \phi_0)$ ($r_0 > r_{\mathrm{ergo}}(\theta_0)$, redshift $\alpha_0 = \sqrt{-g_{tt}(r_0, \theta_0)}$) has exact all-$r_0$ decoherence rate
+\begin{align}
+  \Gamma_{\mathrm{dec}}^{(s=0,\mathrm{mono})} &= 2\pi \alpha_0^2 (\Delta q_{\mathrm{GW}})^2 (2M r_+) \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell} \frac{4\pi}{2\ell+1}\big|Y_{\ell m}(\theta_0, 0)\big|^2 \left[\frac{(\ell!)^2}{(2\ell+1)!}\right]^2 \frac{(4M^2)^\ell}{(r_0 - r_-)^{2\ell+2}} \nonumber\\
+  &\quad \times \prod_{j=1}^{\ell}\big(j^2(1-\chi^2) + m^2\chi^2\big)\left|{}_2F_1\!\left(\ell+1+2i\gamma,\, \ell+1;\, 2\ell+2;\, \frac{2M\epsilon}{r_0 - r_-}\right)\right|^2 \nonumber\\
+  &\quad \times \pi|m|\Omega_H \coth\!\left(\frac{\pi|m|\Omega_H}{\kappa}\right), \label{eq:scalar-series}
+\end{align}
+which sums on-axis ($\theta_0 = 0$) to $\frac{1}{2} C_{\mathrm{KG}}\kappa$ with $C_{\mathrm{KG}} = 4(\Delta q_{\mathrm{GW}})^2\frac{r_+^2 + a^2}{r_0^2 + a^2}$ \cite[Eq.~(113)]{GW23} (numerical residual $1.1158 \times 10^{-59}$ at $r_0 = 5M$). For a pure far-zone scalar dipole $\vec{p}_{\mathrm{GW}} = \vec{p}_{\mathrm{can}}/(4\pi)$ ($r_0 \gg M$, $\Delta(\alpha_0 q) = 0$),
+\begin{equation}\label{eq:scalar-dipole}
+  \Gamma_{\mathrm{dec}}^{(s=0,\ell=1)} = \frac{2M^3}{3}\left[(1-\chi^2)^{3/2}\big(\Delta F_z^{\mathrm{GW}}\big)^2 + \pi\chi\coth\!\left(\frac{\pi\chi}{\sqrt{1-\chi^2}}\right)\big|\Delta\vec{F}_\perp^{\mathrm{GW}}\big|^2\right].
+\end{equation}
+\end{proposition}
+\begin{proof}
+Green's function Wronskian matching of $\partial_r(\Delta\partial_r R_\ell) + \dots = -4\pi\alpha_0\Delta q_{\mathrm{GW}} Y_{\ell m}^*(\theta_0, 0)\delta(r - r_0)$ using \eqref{eq:Rup-exact} and Theorem~\ref{thm:global-flux} yields \eqref{eq:scalar-series}; differentiating the $\ell = 1$ amplitude at $r_0 \gg M$ gives \eqref{eq:scalar-dipole}.
+\end{proof}
+
+\begin{theorem}[$s = 1$ Electromagnetic Dipole Kerr Rate and On-Axis Orientational Polarizer \vtag]\label{thm:em-polarizer}
+Under Hypotheses~\textbf{(H1)}, let a stationary electric dipole difference $\vec{p}_{\mathrm{GW}}$ ($\Delta q = 0$, $p_{\mathrm{GW}}^2 = \frac{p_{\mathrm{SI}}^2}{4\pi\epsilon_0}$) sit at $(r_0, \theta_0, \phi_0)$ with $r_0 \gg M$, inducing $\Delta\vec{E} \equiv \Delta\vec{F}(\vec{p}_{\mathrm{GW}})$.
+\begin{enumerate}
+\item \emph{General far-zone position and orientation ($\chi \in [0, 1]$, up to $1 + O(M/r_0)$):}
+\begin{equation}\label{eq:em-general}
+  \Gamma_{\mathrm{dec}}^{(s=1)} = \frac{M^3}{3\pi}\left[(1 - \chi^2)^{3/2}(\Delta E_z)^2 + \pi\chi\coth\!\left(\frac{\pi\chi}{\sqrt{1 - \chi^2}}\right)\big((\Delta E_x)^2 + (\Delta E_y)^2\big)\right].
+\end{equation}
+\item \emph{On-axis orientational horizon polarizer ($\theta_0 = 0$):} Tilting $\vec{p}_{\mathrm{GW}} = p_{\mathrm{GW}}(\cos\alpha_{\mathrm{pol}}\,\hat{z} + \sin\alpha_{\mathrm{pol}}\,\hat{x})$ on the rotation axis yields
+\begin{equation}\label{eq:em-polarizer}
+  \Gamma_{\mathrm{dec}}^{(s=1)}(\theta_0 = 0, \alpha_{\mathrm{pol}}) = \frac{p_{\mathrm{GW}}^2 M^3}{3\pi r_0^6}\left[4(1 - \chi^2)^{3/2}\cos^2\alpha_{\mathrm{pol}} + \pi\chi\coth\!\left(\frac{\pi\chi}{\sqrt{1 - \chi^2}}\right)\sin^2\alpha_{\mathrm{pol}}\right].
+\end{equation}
+As $\chi \to 1^-$, longitudinal polarization ($\alpha_{\mathrm{pol}} = 0$, $m = 0$) suffers complete Meissner extinction $\propto \epsilon^3 \to 0$ (matching \cite[Eq.~(155)]{GW23} to $3.5532 \times 10^{-66}$ at $\epsilon = 10^{-65}$), whereas transverse polarization ($\alpha_{\mathrm{pol}} = \pi/2$, $m = \pm 1$) evades Meissner expulsion \cite{BJ85} and approaches the finite extremal plateau
+\begin{equation}\label{eq:em-ext-perp}
+  \Gamma_{\mathrm{ext}}^{\mathrm{EM},\perp}(\theta_0 = 0) = \frac{p_{\mathrm{GW}}^2 M^3}{3 r_0^6} = \frac{G^3 M_{\mathrm{phys}}^3 q_{\mathrm{SI}}^2 d^2}{12\pi\epsilon_0 \hbar c^6 r_0^6} > 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At $\chi = 0$, $SO(3)$ isotropy and \cite[Eq.~(152)]{GW23} fix $\Gamma_{\mathrm{dec}}^{(s=1)}(\chi = 0) = \frac{M^3}{3\pi}|\Delta\vec{E}|^2$. Decomposing $\Delta\vec{E}$ into orthogonal spherical harmonics $m = 0$ ($\Delta E_z$) and $m = \pm 1$ ($\Delta E_x \mp i\Delta E_y$) and multiplying each sector by $\Upsilon_{1, m}(\chi)$ from Theorem~\ref{thm:teukolsky-static}(3) establishes \eqref{eq:em-general}--\eqref{eq:em-ext-perp}.
+\end{proof}
+
+\begin{theorem}[$s = 2$ Gravitational Quadrupole Kerr Rate, Configurations A--E, and Fermi/Virial Strut Audit \vtag]\label{thm:gr-quadrupole}
+Under Hypotheses~\textbf{(H1)}, let a stationary matter superposition at $\mathbf{x}_0 = r_0\hat{n}$ ($r_0 \gg M$) have $\Delta M_{\mathrm{app}} = 0$, $\Delta P_{\mathrm{app}}^i = 0$, and STF mass quadrupole difference $I_{a,ij} = \Delta Q_{ij}^{\mathrm{STF}}$, inducing at the black hole the electric-type Weyl tidal tensor difference \cite[Eq.~(E.4)]{Kob26}:
+\begin{equation}\label{eq:weyl-tidal}
+  \mathcal{E}_{a,ij} = -\frac{3G}{2 r_0^5}\Big[2 I_{a,ij} - 20 n_{(i} I_{a,j)k} n^k - 5\delta_{ij} I_{a,kl} n^k n^l + 35 n_i n_j I_{a,kl} n^k n^l\Big].
+\end{equation}
+\begin{enumerate}
+\item \emph{Spin-resolved Kerr quadrupole rate ($\chi \in [0, 1]$, up to $1 + O(M/r_0)$):}
+\begin{align}
+  \Gamma_{\mathrm{dec}}^{(s=2)}(\mathcal{E}_{a,ij}; \chi, M) &= \frac{2M^5}{45\pi}\Bigg[(1 - \chi^2)^{5/2}\cdot\frac{3}{2}\mathcal{E}_{a,zz}^2 \nonumber\\
+  &\quad + \pi\chi\coth\!\left(\frac{\pi\chi}{\sqrt{1 - \chi^2}}\right)\Big(1 - \frac{3}{4}\chi^2\Big)\cdot 2\big(\mathcal{E}_{a,xz}^2 + \mathcal{E}_{a,yz}^2\big) \nonumber\\
+  &\quad + 2\pi\chi\coth\!\left(\frac{2\pi\chi}{\sqrt{1 - \chi^2}}\right)(1 + 3\chi^2)\cdot\frac{1}{2}\Big((\mathcal{E}_{a,xx} - \mathcal{E}_{a,yy})^2 + 4\mathcal{E}_{a,xy}^2\Big)\Bigg], \label{eq:gr-general}
+\end{align}
+recovering $\frac{2M^5}{45\pi}\mathcal{E}_{a,ij}\mathcal{E}_a^{ij}$ \cite[Eq.~(E.6)]{Kob26} at $\chi = 0$ and converging as $\chi \to 1^-$ to
+\begin{equation}\label{eq:gr-extremal}
+  \Gamma_{\mathrm{ext}}^{(s=2)}(\mathcal{E}_{a,ij}; M) = \frac{M^5}{45}\left[\big(\mathcal{E}_{a,xz}^2 + \mathcal{E}_{a,yz}^2\big) + 8\Big((\mathcal{E}_{a,xx} - \mathcal{E}_{a,yy})^2 + 4\mathcal{E}_{a,xy}^2\Big)\right].
+\end{equation}
+\item \emph{Standardized on-axis benchmarks ($\theta_0 = 0$) and Configurations A--E crosswalk:} Writing $\Gamma_{\mathrm{dec}}^{(s=2)}(\theta_0 = 0) = C_{\mathrm{pre}}\frac{G^6 M_{\mathrm{phys}}^5 m_0^2 d^4}{\hbar c^{10} r_0^{10}}$, the unit-Frobenius reference \emph{Configuration~D} ($I_{a,ij}I_a^{ij} = m_0^2 d^4$, \cite[Eq.~(E.8)]{Kob26}) and opposing-dumbbell \emph{Configuration~A} (two masses $m_0/2$ at $\pm d\,\hat{y}$ vs.\ $\pm d\,\hat{x}$, $I_{a,xx} = -I_{a,yy} = m_0 d^2$, $I_{a,ij}I_a^{ij} = 2 m_0^2 d^4$) satisfy
+\begin{align}
+  \Gamma_{\mathrm{Schw}}^{\mathrm{ref}}(\theta_0 = 0) &= \frac{2}{5\pi}\frac{G^6 M_{\mathrm{phys}}^5 m_0^2 d^4}{\hbar c^{10} r_0^{10}}, &
+  \Gamma_{\mathrm{ext}}^{\mathrm{ref}}(\theta_0 = 0) &= \frac{16}{5}\frac{G^6 M_{\mathrm{phys}}^5 m_0^2 d^4}{\hbar c^{10} r_0^{10}}, \label{eq:gr-cfgD}\\
+  \Gamma_{\mathrm{Schw}}^{\mathrm{Cfg\,A}}(\theta_0 = 0) &= \frac{4}{5\pi}\frac{G^6 M_{\mathrm{phys}}^5 m_0^2 d^4}{\hbar c^{10} r_0^{10}}, &
+  \Gamma_{\mathrm{ext}}^{\mathrm{Cfg\,A}}(\theta_0 = 0) &= \frac{32}{5}\frac{G^6 M_{\mathrm{phys}}^5 m_0^2 d^4}{\hbar c^{10} r_0^{10}}, \label{eq:gr-cfgA}
+\end{align}
+with complete crosswalk across Configurations~A--E given in Table~\ref{tab:configs-ae}.
+\item \emph{Covariant stress conservation ($\nabla_\mu \Delta T^{\mu\nu} = 0$) and Fermi/virial strut trace:} For a symmetric opposing dumbbell ($m_0/2$ at $\pm d\,\hat{e}_L$ vs.\ $\pm d\,\hat{e}_R$ inside a branch-common hovering lab at $r_0 \gg M$), $\Delta P_{\mathrm{app}}^i = 0$ cancels hovering rocket thrust between branches. In local Fermi normal coordinates (electric Riemann tidal tensor $R_{i0k0} = \frac{GM}{r_0^3}\operatorname{diag}(1, 1, -2)$ in transverse $(\hat{e}_1, \hat{e}_2)$ vs.\ radial $\hat{e}_3$ axes), static strut equilibrium $\partial_j T_{\mathrm{strut}}^{ij} = \rho_{\mathrm{mass}}(g^i + R^i{}_{0k0} x^k)$ integrates by parts to $\int d^3x\,\Delta T_{\mathrm{strut}}^{il} = -R^i{}_{0k0}\Delta Q_{\mathrm{raw}}^{kl}$:
+\begin{itemize}
+\item For \emph{on-axis} ($\theta_0 = 0$, $\hat{x}$ vs.\ $\hat{y}$) and \emph{equatorial transverse} ($\theta_0 = \pi/2$, $\hat{e}_\theta$ vs.\ $\hat{e}_\phi$) arms, $R_{1010} = R_{2020} = +\frac{GM}{r_0^3}$ gives $\int d^3x\,\Delta T_{\mathrm{strut}}^k{}_k = 0$ and $\Delta U_{\mathrm{tidal}} = \frac{1}{2} R_{i0k0}\Delta Q_{\mathrm{raw}}^{ik} = 0$ \emph{identically}.
+\item For \emph{off-axis radial vs.\ azimuthal} arms ($\hat{e}_r$ vs.\ $\hat{e}_\phi$), $\Delta Q_{\mathrm{raw}} = \operatorname{diag}(0, -m_0 d^2, +m_0 d^2)$ gives
+\begin{equation}\label{eq:strut-trace}
+  \int d^3x\,\Delta T_{\mathrm{strut}}^k{}_k = -\frac{3GM m_0 d^2}{r_0^3}, \qquad \Delta U_{\mathrm{tidal}} = -\frac{3GM m_0 d^2}{2 r_0^3},
+\end{equation}
+whose active monopole potential $h_{00}^{\mathrm{strut}} \sim \frac{G}{c^4 r_0}\int \Delta T_{\mathrm{strut}}^k{}_k$ enters $h_{00}$ relative to $h_{00}^{\mathrm{quad}} \sim \frac{G m_0 d^2}{c^2 r_0^3}$ at order $\frac{3GM}{c^2 r_0} = O(M/r_0)$ (explicitly absorbed in \eqref{eq:gr-general} as a local scalar shift at $\mathbf{x}_0$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Using $\mathcal{E}_{a,xx} + \mathcal{E}_{a,yy} = -\mathcal{E}_{a,zz}$, orthogonal projection onto rank-$2$ STF harmonics $m = 0$, $\pm 1$, $\pm 2$ obeys the exact Parseval identity $\frac{3}{2}\mathcal{E}_{a,zz}^2 + 2(\mathcal{E}_{a,xz}^2 + \mathcal{E}_{a,yz}^2) + \frac{1}{2}((\mathcal{E}_{a,xx} - \mathcal{E}_{a,yy})^2 + 4\mathcal{E}_{a,xy}^2) = \mathcal{E}_{a,ij}\mathcal{E}_a^{ij}$. Multiplying each sector by $\Upsilon_{2, m}(\chi)$ from \eqref{eq:upsilon-universal} proves \eqref{eq:gr-general}--\eqref{eq:gr-extremal}. On $\theta_0 = 0$ ($\hat{n} = \hat{z}$), Configuration~A has $I_{a,xx} = -I_{a,yy} = m_0 d^2$ and $I_{a,ij} n^j = 0$, so \eqref{eq:weyl-tidal} gives $\mathcal{E}_{a,xx} = -\mathcal{E}_{a,yy} = -\frac{3G m_0 d^2}{r_0^5}$, $(\mathcal{E}_{a,xx} - \mathcal{E}_{a,yy})^2 = \frac{36 G^2 m_0^2 d^4}{r_0^{10}}$, $\Gamma_{\mathrm{Schw}}^{\mathrm{Cfg\,A}} = \frac{2 M^5}{45\pi}\cdot\frac{18 G^2 m_0^2 d^4}{r_0^{10}} = \frac{4}{5\pi}\frac{G^2 M^5 m_0^2 d^4}{r_0^{10}}$, and $\Gamma_{\mathrm{ext}}^{\mathrm{Cfg\,A}} = 8\pi \Gamma_{\mathrm{Schw}}^{\mathrm{Cfg\,A}} = \frac{32}{5}\frac{G^2 M^5 m_0^2 d^4}{r_0^{10}}$; scaling by $I_{a,ij}I_a^{ij}$ yields Configurations~B--E, and evaluating $\operatorname{Tr}(R_{\mathrm{tidal}}\Delta Q_{\mathrm{raw}})$ yields \eqref{eq:strut-trace} (\texttt{verify.py}, \texttt{M1\_QuadrupoleConfigs} and \texttt{M1\_StrutAudit}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Configuration ($\theta_0 = 0$) & End Mass & Positions & $I_{a,xx} = -I_{a,yy}$ & $I_{a,ij}I_a^{ij}$ & $\Gamma_{\mathrm{Schw}}$ Pref. & $\Gamma_{\mathrm{ext}}$ Pref. \\
+\midrule
+\textbf{A} (Opposing $\pm d$, total $m_0$) & $m_0/2$ & $\pm d$ ($\hat{x}$ vs.\ $\hat{y}$) & $m_0 d^2$ & $2 m_0^2 d^4$ & $4/(5\pi)$ & $32/5$ \\
+\textbf{B} (Total end-to-end span $d$) & $m_0/2$ & $\pm d/2$ ($\hat{x}$ vs.\ $\hat{y}$) & $\frac{1}{4} m_0 d^2$ & $\frac{1}{8} m_0^2 d^4$ & $1/(20\pi)$ & $2/5$ \\
+\textbf{C} (Each arm mass $m_0$, total $2m_0$) & $m_0$ & $\pm d$ ($\hat{x}$ vs.\ $\hat{y}$) & $2 m_0 d^2$ & $8 m_0^2 d^4$ & $16/(5\pi)$ & $128/5$ \\
+\textbf{D} (Unit-Frobenius, \cite[Eq.~(E.8)]{Kob26}) & $\frac{m_0}{2\sqrt{2}}$ & $\pm d$ ($\hat{x}$ vs.\ $\hat{y}$) & $\frac{1}{\sqrt{2}} m_0 d^2$ & $m_0^2 d^4$ & $2/(5\pi)$ & $16/5$ \\
+\textbf{E} (Single mass along $\hat{z}$, $m = 0$) & $m_0$ & $0$ vs.\ $+d\hat{z}$ & $I_{zz} = \frac{2}{3} m_0 d^2$ & $\frac{2}{3} m_0^2 d^4$ & $48/(5\pi)$ & $0$ ($\propto \epsilon^5$) \\
+\bottomrule
+\end{tabular}
+\caption{Complete disambiguation of $s = 2$ on-axis quadrupole prefactors in units of $G^6 M_{\mathrm{phys}}^5 m_0^2 d^4 / (\hbar c^{10} r_0^{10})$. Configuration~E requires a dipole-cancelling strut to satisfy $\nabla_\mu \Delta T^{\mu\nu} = 0$.}
+\label{tab:configs-ae}
+\end{table}
+
+\begin{theorem}[Strictly Extremal $a = M$ Whittaker Continuity and Real NHEK Conformal Weights \vtag]\label{thm:extremal-whittaker}
+At strict extremality $a = M$ ($r_+ = r_- = M$, $\kappa = 0$, $\Omega_H^{\mathrm{ext}} = \frac{1}{2M}$) with $\omega = 0$ and $m \ne 0$, set $\rho \equiv r - M > 0$ and $z_{\mathrm{ext}} \equiv \frac{2i M m}{\rho}$.
+\begin{enumerate}
+\item \emph{Exact Whittaker solution and continuity:} The static extremal Teukolsky ODE $\rho^2 R_s'' + 2(s+1)\rho R_s' + \big[\frac{2isMm}{\rho} + \frac{M^2 m^2}{\rho^2} - (\ell - s)(\ell + s + 1)\big] R_s = 0$ has unique $\mathcal{H}^+$-ingoing solution $R_s^{\mathrm{ext,in}}(\rho) = z_{\mathrm{ext}}^s W_{s, \ell + 1/2}(z_{\mathrm{ext}})$, satisfying $\lim_{a \to M^-} \Gamma_{\mathrm{dec}}^{(\ell, m \ne 0, s)}(a) = \Gamma_{\mathrm{dec}}^{(\ell, m \ne 0, s)}(M) > 0$, with commuting limits $(\omega \to 0^+, \chi \to 1^-)$ for all $m \ne 0$. (For $m = 0$, $\mathcal{N}_{(\ell,0)}^{(s)}(0; \chi) \to 0$ in both orders, whereas the low-$\omega$ Ohmic slope $\partial_\omega\operatorname{Im}\chi|_{\omega=0} \propto \epsilon^{2\ell}$ if $\omega \to 0^+$ first vs.\ super-Ohmic $\operatorname{Im}\chi \propto \omega^{2\ell+1}$ at $\chi = 1$.)
+\item \emph{Avoidance of NHEK complex-weight oscillations:} Whereas superradiant-threshold tails at $\omega = \frac{m}{2M}$ \cite{CGZ16} acquire $\tilde{\beta}^2(\frac{m}{2M}) = \frac{1}{4} + {}_s K_{\ell m}(\frac{m}{2}) + s(s+1) - 2m^2 < 0$ for $|m| \gtrsim 0.74\,\ell$ (with exact zero-crossings $\omega_{\mathrm{crit}} M = 0.55896109$, $0.9353012$, $0.48261226$, $0.87722254$, $0.82239554$, $0.74128018$ for $(s,\ell,m) = (0,1,1)$, $(0,2,2)$, $(1,1,1)$, $(1,2,2)$, $(2,2,1)$, $(2,2,2)$), static DSW sits at $\omega = 0 \ll \omega_{\mathrm{crit}}$, where $\tilde{\beta}(0) = \ell + \frac{1}{2} > 0$ ($\Delta_{\mathrm{NHEK}} = \ell + 1 \in \Z_{\ge 2}$) is strictly real for all $(s, \ell, m)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Substituting $R_s(\rho) = z_{\mathrm{ext}}^s W(z_{\mathrm{ext}})$ gives Whittaker's ODE with $\mu = \ell + \frac{1}{2}$, and DLMF \texttt{13.14.33} at $z_{\mathrm{ext}} \to 0$ recovers $\lim_{\chi \to 1^-} k_{\ell m}^{(s)}(0; \chi)$ in \eqref{eq:klm-static}. Direct finite-$\omega$ Chebyshev/Taylor and BDF ODE solves plus spheroidal root-finding in \texttt{verify.py} (\texttt{M2\_FiniteODE}, \texttt{M2\_NHEK}) confirm both statements.
+\end{proof}
+
+\section{Near-Extremal Kerr Schwarzian + \texorpdfstring{$U(1)$}{U(1)} Continuum vs.\ RN Spin Gap}\label{sec:pillar3}
+
+Expanding the Kerr Christodoulou--Ruffini mass $M_{\mathrm{CR}}(S, J) = \sqrt{\frac{S}{4\pi G} + \frac{\pi J^2}{G S}}$ around extremality $S_0 = 2\pi J_0 = \frac{2\pi r_0^2}{G}$ ($r_0 = G M_0$) determines the near-extremal scales \cite{LPZ26}:
+\begin{equation}\label{eq:sch-scales}
+  \Omega_H^{\mathrm{ext}} = \frac{1}{2r_0}, \quad
+  C_{\mathrm{Sch}} = \frac{2r_0^3}{G} = \frac{2 G^2 M_0^3}{\hbar^2 c^4}, \quad
+  K_{\mathrm{rot}} = 2 C_{\mathrm{Sch}}, \quad
+  E_{\mathrm{brk}} \equiv C_{\mathrm{Sch}}^{-1}, \quad
+  \epsilon_Q \equiv \frac{\hbar c}{G M_0^2} = \frac{2\pi k_B}{S_0} \ll 1.
+\end{equation}
+
+\begin{theorem}[Near-Extremal Kerr Upward Continuum Jump vs.\ Subleading EFT Model-Dependence]\label{thm:schwarzian-kerr}
+Consider a macroscopic near-extremal Kerr black hole ($\epsilon_Q \ll 1$) in microstate $|E_i, q_i = 0\rangle$ ($E_i \ge 0$) coupled to a static ($\omega = 0$) external multipole difference $\Delta\mathcal{X}_{\ell m}$ ($s \in \{0, 1, 2\}$, $\ell \ge \max(1, s)$, $m \ne 0$, $\Delta = \ell + 1$).
+\begin{enumerate}
+\item \emph{Ungapped $m > 0$ continuum jump vs.\ $m < 0$ blocking \vtag:} By ADM mass and angular-momentum conservation ($\Delta M_{\mathrm{tot}} = 0$, $\Delta J_{\mathrm{BH}} = -m$, \cite[Eq.~(3.32)]{LPZ26}), the final excitation energy above the extremal barrier satisfies $E_f^{\mathrm{exc}}(m) = E_i + m\Omega_H^{\mathrm{ext}} - O(m^2/K_{\mathrm{rot}})$. For co-rotating channels ($m = +|m| > 0$), even at the ground state $E_i = 0$,
+\begin{equation}\label{eq:ef-jump}
+  E_f^{\mathrm{exc}}(+|m|)\big|_{E_i = 0} \simeq \frac{|m|}{2 r_0} = \frac{|m|}{\epsilon_Q}\, E_{\mathrm{brk}} \gg E_{\mathrm{brk}} > 0,
+\end{equation}
+jumping upward into the dense Schwarzian continuum \cite[Eqs.~(3.13), (3.28)]{LPZ26} with \emph{zero spin-gap cutoff} and converging to the semiclassical extremal plateau $\Gamma_{\mathrm{QG}}/\Gamma_{\mathrm{ext,sc}} = 1 + O(\epsilon_Q)$ (Table~\ref{tab:four-way-nearext}), whereas counter-rotating transitions ($m = -|m| < 0$) have $E_f^{\mathrm{exc}}(-|m|) < 0$ and are kinematically blocked ($\rho_{\mathrm{DOS}} = 0$) for all $E_i < E_{\mathrm{thr}}^{(-|m|)} \simeq \frac{|m|}{2 r_0}$.
+\item \emph{Spontaneous superradiance timescale obstruction \vtag{} (\cite[\S1, \emph{Generalizations}, fn.~5]{BT26}):} Unlike extremal RN ($\Omega_H = 0$), an isolated near-extremal Kerr black hole emits spontaneous Starobinsky $s = 2$ superradiant gravitons on timescale $\tau_{\mathrm{SR}} \sim 10^5 r_g/c$. At $M_0 = 10\,M_\odot$ ($\epsilon_Q = 1.19799 \times 10^{-78}$, $T_{\mathrm{brk}} = 9.28866 \times 10^{-86}\,\mathrm{K}$),
+\begin{equation}\label{eq:tau-sr}
+  \tau_{\mathrm{SR}} = 4.92564\,\mathrm{s} \;\ll\; E_{\mathrm{brk}}^{-1} = \frac{\hbar}{E_{\mathrm{brk}}} = 8.22318 \times 10^{73}\,\mathrm{s},
+\end{equation}
+driving the black hole out of $E_i \lesssim E_{\mathrm{brk}}$ roughly $73$ orders of magnitude faster than $E_{\mathrm{brk}}^{-1}$.
+\item \emph{Non-universality of subleading $O(\epsilon_Q)$ and $O(\epsilon_Q^2)$ shifts \mtag:} At $\omega = 0$, $|\tilde{\omega}| r_0 = \frac{|m|}{2} = O(1) \not\ll 1$ lies outside the near-zone regime $\omega_{\mathrm{eff}} r_0 \ll 1$ analyzed in \cite{LPZ26}, probing the $\mathrm{AdS}_2$ throat compactification scale where higher $4\mathrm{D}$ Kaluza--Klein modes and cubic Christodoulou--Ruffini terms beyond minimal two-dimensional truncation enter at $O(E_f/M_{\mathrm{phys}}) = O(\epsilon_Q)$. Parameterizing $k_f^2 = \frac{2|m|}{\epsilon_Q} - c_{\mathrm{shift}} m^2 + 2\zeta$ ($\zeta = E_i/E_{\mathrm{brk}}$) in $\Gamma_{\mathrm{QG}}/\Gamma_{\mathrm{ext,sc}} = 1 + c_1^{(\ell,|m|)}(c_{\mathrm{shift}})\epsilon_Q + c_2^{(\ell,|m|)}\epsilon_Q^2 + O(\epsilon_Q^3)$ yields
+\begin{equation}\label{eq:cshift-contrast}
+  \big(c_1^{(1,1)},\, c_1^{(2,1)},\, c_1^{(2,2)}\big) = \begin{cases}
+    \big({+\tfrac{1}{4}},\, {+\tfrac{15}{4}},\, 0\big), & c_{\mathrm{shift}} = \tfrac{1}{2} \;\text{(minimal JT + $U(1)$)}, \\[4pt]
+    \big({-\tfrac{1}{2}},\, {+\tfrac{5}{2}},\, {-\tfrac{5}{2}}\big), & c_{\mathrm{shift}} = 1 \;\text{(exact $4\mathrm{D}$ Kerr $\Delta S$)},
+  \end{cases}
+\end{equation}
+where minimal JT + $U(1)$ ($c_{\mathrm{shift}} = \frac{1}{2}$) has accidental cancellation $c_1^{(2,2)} = 0$ with $c_2^{(2,2)} = \frac{40\zeta - 7}{16}$. Thus all subleading $O(\epsilon_Q)$ and $O(\epsilon_Q^2)$ rational coefficients are model-dependent beyond minimal JT + $U(1)$ EFT.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In minimal JT + $U(1)$ \cite[Eqs.~(3.13), (3.28), (3.32)]{LPZ26}, $E_f^{\mathrm{exc}}(\pm|m|) = E_i \pm \frac{|m|}{2r_0} - \frac{m^2}{2 K_{\mathrm{rot}}}$, proving \eqref{eq:ef-jump} and $m < 0$ blocking for $E_i < \frac{|m|}{2r_0} + \frac{m^2}{2K_{\mathrm{rot}}}$. For general $k_f^2 - k_i^2 = \frac{2|m|}{\epsilon_Q}\big(1 - \frac{c_{\mathrm{shift}}}{2}|m|\epsilon_Q\big)$, expanding
+\[
+  \frac{\Gamma_{\mathrm{QG}}^{(\ell, +|m|)}}{\Gamma_{\mathrm{ext,sc}}^{(\ell, +|m|)}}
+  = \frac{\sinh(2\pi k_f)}{\cosh(2\pi k_f) - \cosh(2\pi k_i)}\,\frac{(k_f^2 - k_i^2)\prod_{j=1}^\ell \big[(j^2 + k_f^2 - k_i^2)^2 + 4j^2 k_i^2\big]}{(2|m|/\epsilon_Q)^{2\ell+1}}
+\]
+in $\epsilon_Q \ll 1$ gives $c_1^{(\ell,|m|)}(c_{\mathrm{shift}}) = (2\ell + 1)\big(\frac{\ell(\ell+1)}{6|m|} - \frac{c_{\mathrm{shift}}|m|}{2}\big)$. Minimal quadratic JT + $U(1)$ has $c_{\mathrm{shift}} = \frac{1}{2}$, whereas matching $(S_{\mathrm{Kerr}}(M_0, J_0 - |m|) - S_0)^2/(4\pi^2) = \frac{2|m|}{\epsilon_Q} - m^2$ at fixed $M_0$ gives $c_{\mathrm{shift}} = 1$, proving \eqref{eq:cshift-contrast} (\texttt{verify.py}, \texttt{M3\_Limit4\_Schwarzian}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcl>{\raggedright\arraybackslash}p{4.7cm}@{}}
+\toprule
+Regime \& Source & Spacetime / Channel & $\Delta$ & Semiclassical $T_H \to 0$ & Quantum $E_i \lesssim E_{\mathrm{brk}}$ Behavior \\
+\midrule
+Ran Li \cite{Li24} & RN, test Maxwell ($\ell = 1$) & $2$ & $\Gamma \propto T_H^3 \sim \beta_H^{-3}$ & Suppressed as $E_i \to 0$ \\
+Li--Man--Wang \cite{LMW25} & RN, scalar monopole ($\ell = 0$) & $1$ & $\Gamma \propto T_H \sim \beta_H^{-1}$ & Gapless ($\Delta j = 0$ singlet) \\
+Biggs--Trezzi \cite{BT26} & RN, Einstein--Maxwell ($\ell = 1$) & $3$ & $\Gamma \propto T_H^5 \sim \beta_H^{-5}$ & \textbf{Exact gap:} $\Gamma(E_i) = 0$ for $E_i < E_b$ \\
+\textbf{Theorem~\ref{thm:schwarzian-kerr}} & \textbf{Kerr}, $s \in \{0,1,2\}$, $m \ne 0$ & $\ell + 1$ & \textbf{Finite plateau} $O(T_H^0) > 0$ & \textbf{$m > 0$ ungapped} ($\tau_{\mathrm{SR}} \ll E_{\mathrm{brk}}^{-1}$ caveat) \\
+\bottomrule
+\end{tabular}
+\caption{Four-way comparison of near-extremal black hole DSW decoherence regimes.}
+\label{tab:four-way-nearext}
+\end{table}
+
+\section{Rotating HWZ Dynamical Entropy, Soft-Horizon Generalized-Entropy Accounting, and Smooth-Window TUR}\label{sec:pillar4}
+
+\begin{proposition}[Rotating Kerr HWZ Shear--Torque Balance \vtag]\label{prop:hwz-rotating}
+Along a future Kerr horizon portion $\mathcal{H}_{12} \subset \mathcal{H}^+$ perturbed to second order ($\delta\vartheta_V|_{\mathcal{H}^+ \to i^+} = 0$, affine $V = e^{\kappa\hat{v}}/\kappa$, Killing shear $\sigma_{AB}^{(\hat{v})} = \kappa V \sigma_{AB}^{(V)}$), combining HWZ \cite[Eqs.\ (104), (113)--(114)]{HWZ24}, where $\Delta S_{\mathrm{HWZ}} = \delta S + \frac{1}{2}\delta^2 S_{\mathrm{HWZ}} =\allowbreak \delta S + S_{\mathrm{Seraj}}^{(2)}$, with Seraj \cite[Eqs.\ (5.23), (5.42)]{Ser26} gives
+\begin{equation}\label{eq:hwz-torque}
+  T_H \frac{d S_{\mathrm{HWZ}}}{d\hat{v}} = \int_{\mathcal{S}_{\hat{v}}} dS \left[T_{\mu\nu}^{\mathrm{mat}} \xi_H^\mu \ell^\nu + \frac{1}{8\pi G}\sigma_{AB}^{(\hat{v})}\sigma_{(\hat{v})}^{AB}\right] = \frac{d M_{\mathcal{H}}}{d\hat{v}} - \Omega_H \frac{d J_{\mathcal{H}}}{d\hat{v}} \ge 0.
+\end{equation}
+During the $\partial_t$-stationary plateau ($\frac{dM_{\mathcal{H}}}{d\hat{v}}|_{\mathrm{plateau}} = 0$), any $m \ne 0$ static multipole produces $\frac{dS_{\mathrm{HWZ}}}{d\hat{v}} > 0$ purely from Hawking--Hartle rotational spin-down work $-\Omega_H\frac{dJ_{\mathcal{H}}}{d\hat{v}} > 0$.
+\end{proposition}
+\begin{proof}
+Converting $\frac{1}{2}\frac{d(\delta^2 S_{\mathrm{HWZ}})}{dV} = \frac{1}{4G}\int dS\, V\,\sigma_{AB}^{(V)}\sigma_{(V)}^{AB}$ via $\frac{d}{d\hat{v}} = \kappa V\frac{d}{dV}$ and $\sigma_{AB}^{(\hat{v})} = \kappa V\sigma_{AB}^{(V)}$ reproduces $\frac{1}{4\kappa G}\int dS\, \sigma_{AB}^{(\hat{v})}\sigma_{(\hat{v})}^{AB} = \frac{1}{8\pi G T_H}\int dS\, (\sigma^{(\hat{v})})^2$ identically (\texttt{verify.py}, \texttt{M4\_HWZ\_TUR}).
+\end{proof}
+
+\begin{proposition}[Comparison with Fahn--Pesci (\cite{FP26}) and Nonlinear $\kappa \to 0$ Regularization \vtag]\label{prop:fahn-pesci}
+\leavevmode
+\begin{enumerate}
+\item \emph{$m = 0$ soft-horizon generalized-entropy accounting and comparison with \cite[Eqs.~(2)--(5)]{FP26}:} Pure-dephasing DSW involves no Landauer erasure: the generalized second law $\Delta S_{\mathrm{gen}} = \mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}] + \Delta\tilde{S}_{\mathrm{vN}}(\rho_{\mathrm{ext}}) \ge 0$ \cite[Eq.~(170)]{HWZ24} is satisfied at $m = 0$ by $\Delta S_{\mathrm{vN}} \to k_B\ln 2$ while $\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}] \ll \ln 2$. Under direct symbolic and $80$-digit evaluation of the integral in \cite[Eq.~(5)]{FP26} at $\omega_c T_1 = 1$, we obtain $\frac{2}{\pi^2} C\kappa\int_0^{1/2}\frac{\sin^2 x}{x}\,dx = \frac{1}{\pi^2}(-\operatorname{Ci}(1) + \gamma) C\kappa = 0.02429801\,C\kappa$ (compared with $0.04859602\,C\kappa \approx 0.05\,C\kappa$ in \cite[Eq.~(5)]{FP26}, alongside the $\omega_c T_1 \gg 1$ linear-$T$ plateau regime of \cite[Eqs.~(2)--(3)]{FP26} and the equilibrium Clausius reference $\frac{\ln 2}{2\pi}\kappa = 0.1103178\,\kappa$); we flag this factor-of-$\frac{1}{2}$ comparison for the authors' confirmation (\texttt{verify.py}, \texttt{M4\_HWZ\_TUR :: FahnPesci\_2605.19588\_Eq5\_integral\_comparison}).
+\item \emph{$m \ne 0$ plateau ratio and framing factor of $2$:} For pointer $\hat{S} = s_L |L\rangle\langle L| + s_R |R\rangle\langle R|$ on equal-weight branches, $\frac{\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}]_{\mathrm{plateau}}^{(m)}}{\langle\hat{N}_{\mathrm{ent}}^{(m)}\rangle} = \frac{2\langle\hat{S}^2\rangle}{(s_R - s_L)^2}\, x_m(\chi)\tanh(x_m(\chi))$, equal to $\frac{1}{2} x_m\tanh x_m$ for symmetric framing ($\hat{S} = \frac{1}{2}\hat{\sigma}_z$, $s_R = -s_L = \frac{1}{2}$) and $1\cdot x_m\tanh x_m$ for one-sided framing ($s_L = 0, s_R = 1$), crossing from $\ll \ln 2$ ($x_m \ll 1$) to $\gg \ln 2$ ($x_m \gg 1$) at zero laboratory energy transfer.
+\item \emph{Nonlinear $\kappa \to 0$ regularization:} Replacing linearized $\frac{2\pi}{\kappa} W_{\mathrm{rot}}$ ($W_{\mathrm{rot}} = -\Omega_H^{\mathrm{ext}}\Delta J_{\mathcal{H}} > 0$) by $\Delta S_{\mathrm{BH}}^{\mathrm{exact}} = 2\pi\sqrt{2 C_{\mathrm{Sch}}(E_i + W_{\mathrm{rot}})} - 2\pi\sqrt{2 C_{\mathrm{Sch}} E_i}$ ($E_i = \frac{1}{2} C_{\mathrm{Sch}}\kappa^2$) cures the $1/\kappa$ divergence and approaches $2\pi\sqrt{2 C_{\mathrm{Sch}} W_{\mathrm{rot}}} < \infty$ as $\kappa \to 0$ (matching the exact Kerr area jump to $3.75 \times 10^{-13}$ at $\kappa = 0$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Items (1)--(3) follow directly from Proposition~\ref{prop:hwz-rotating}, Theorem~\ref{thm:global-flux}, and \eqref{eq:sch-scales}, verified to $80$ digits in \texttt{verify.py} (\texttt{M4\_HWZ\_TUR}).
+\end{proof}
+
+\begin{theorem}[Smooth-Window Rotating + Shear Variance TUR \vtag]\label{thm:tur}
+Let $\chi_{12}(V) \in C_0^\infty(\mathcal{H}^+)$ be a \emph{smooth compactly supported temporal window} equal to $1$ across the plateau slab and tapering smoothly over width $\sigma > 0$ at its ends; smooth tapering is required because on a sharp step indicator $\mathbf{1}_{[V_1,V_2]}$ the vacuum stress-tensor variance $\operatorname{Var}_U$ scales in the UV as $\sigma^{-2}$. Define the normal-ordered smeared operator
+\begin{equation}\label{eq:smeared-shwz}
+  \Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}] \equiv \frac{2\pi}{\kappa}\int_{\mathcal{H}^+} dV\,dS\, \chi_{12}(V)\,(\kappa V)\, :\!\left(\hat{T}_{VV}^{\mathrm{mat}} + \frac{1}{8\pi G}\hat{\sigma}_{AB}^{(V)}\hat{\sigma}_{(V)}^{AB}\right)\!:_U,
+\end{equation}
+for which the variances $\operatorname{Var}_\Psi[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]$ and $\operatorname{Var}_U[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]$ are both individually finite at $\kappa > 0$. Under pure-dephasing evolution $\hat{U} = \sum_{a \in \{L, R\}} |a\rangle\langle a| \otimes \hat{D}(s_a \alpha_0)$ on $|\Psi(0)\rangle = (\cos\frac{\vartheta}{2}|L\rangle + \sin\frac{\vartheta}{2}|R\rangle) \otimes |U\rangle$ ($\vartheta \in (0, \pi)$) with non-offset framing $s_L s_R \le 0$ and $\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]] > 0$:
+\begin{equation}\label{eq:tur-general}
+  \frac{\operatorname{Var}_\Psi[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]] - \operatorname{Var}_U[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]}{\big(\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]\big)^2}
+  = \frac{\operatorname{Var}[\hat{S}^2]}{\langle\hat{S}^2\rangle^2} + \frac{\langle\hat{X}_{\mathrm{lin}}^2\rangle_U}{\langle\hat{S}^2\rangle\, \mu_{\mathrm{cl}}^2}
+  \ge \frac{\operatorname{Var}[\hat{S}^2]}{\langle\hat{S}^2\rangle^2} + \frac{(s_R - s_L)^2}{\langle\hat{S}^2\rangle\, \langle\hat{N}_{\mathrm{ent}}\rangle}
+  \ge \frac{1}{\langle\hat{N}_{\mathrm{ent}}\rangle},
+\end{equation}
+and for symmetric framing $s_R = -s_L$ (where $\langle\hat{N}_{\mathrm{ent}}\rangle = 4\langle\hat{N}_{\mathrm{GYH}}\rangle$ and $I(A{:}B) = 2 H_2\!\big(\frac{1 + e^{-\langle\hat{N}_{\mathrm{ent}}\rangle/2}}{2}\big)$):
+\begin{equation}\label{eq:tur-symmetric}
+  \frac{\operatorname{Var}_\Psi[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]] - \operatorname{Var}_U[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]}{\big(\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]]\big)^2}\Bigg|_{s_R = -s_L}
+  \ge \frac{4}{\langle\hat{N}_{\mathrm{ent}}\rangle} = \frac{2}{\Gamma_{\mathrm{dec}} T} > 4\!\left(1 - \frac{I(A{:}B)}{2}\right),
+\end{equation}
+saturated as $x_m(\chi) \to \infty$. Under our symmetric bilinear stress-tensor expansion $\hat{U}^\dagger T_{\mu\nu}[\hat{\phi}]\hat{U} =\allowbreak T_{\mu\nu}[\hat{\phi}] + 2\hat{S}\otimes T_{\mu\nu}[\hat{\phi}, Ef] + \hat{S}^2 T_{\mu\nu}[Ef, Ef]$ (including the cross-term factor of $2$), pointer visibility normalization $\langle\hat{N}_{\mathrm{ent}}\rangle = 4\langle\hat{N}_{\mathrm{GYH}}\rangle$, and smooth horizon window $\chi_{12} \in C_0^\infty(\mathcal{H}^+)$, we obtain the tightened bound $\frac{4}{\langle\hat{N}_{\mathrm{ent}}\rangle} > 4(1 - I/2)$ (compared with $\frac{1}{4\langle\hat{N}\rangle}$ and $\frac{1}{4}(1 - I/2)$ on a step indicator in \cite[Eqs.~(10), (20), (23) \& End Matter]{GYH26}); we flag this convention and expansion comparison for the authors' confirmation (\texttt{verify.py}, \texttt{M4\_HWZ\_TUR}).
+\end{theorem}
+\begin{proof}
+Under $\hat{U}^\dagger \hat{\Phi} \hat{U} = \hat{\Phi} + \hat{S}\Phi_{\mathrm{cl}}^{(0)}$ (including both matter fields and gravitational shear $\hat{\sigma}_{AB}^{(V)}$), retaining the symmetric bilinear cross-term factor of $2$ (cf.\ \cite[Eq.~(10) \& End Matter]{GYH26}) gives $\hat{U}^\dagger \Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}] \hat{U} = I_{\mathrm{sys}} \otimes \Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}] + \hat{S} \otimes \hat{X}_{\mathrm{lin}} + \hat{S}^2 \otimes \mu_{\mathrm{cl}} I_F$, with $\mu_{\mathrm{cl}} = \sum_k (\beta_H\omega_{K,k})|c_k|^2 > 0$ and $\hat{X}_{\mathrm{lin}} = \sum_k (\beta_H\omega_{K,k})(c_k^* \hat{a}_k + c_k \hat{a}_k^\dagger)$. Because $\chi_{12} \in C_0^\infty$ makes $\operatorname{Var}_U < \infty$ finite and Wick's theorem gives $\langle\{\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}], \hat{X}_{\mathrm{lin}}\}\rangle_U = 0$ in the Gaussian Unruh state, $\operatorname{Var}_\Psi - \operatorname{Var}_U = \operatorname{Var}[\hat{S}^2]\mu_{\mathrm{cl}}^2 + \langle\hat{S}^2\rangle\langle\hat{X}_{\mathrm{lin}}^2\rangle_U$ while $\mathbb{E}[\Delta\hat{S}_{\mathrm{HWZ}}[\chi_{12}]] = \langle\hat{S}^2\rangle\mu_{\mathrm{cl}}$. Using $\langle\hat{X}_{\mathrm{lin}}^2\rangle_U = \sum_k (\beta_H\omega_{K,k})^2 w_k$, $\langle\hat{N}_{\mathrm{ent}}\rangle = (s_R - s_L)^2 \sum_k w_k$ ($w_k \equiv |c_k|^2\coth(\beta_H\omega_{K,k}/2) \ge |c_k|^2$), Cauchy--Schwarz gives $\langle\hat{X}_{\mathrm{lin}}^2\rangle_U \langle\hat{N}_{\mathrm{ent}}\rangle \ge (s_R - s_L)^2 (\sum_k \beta_H\omega_{K,k} w_k)^2 \ge (s_R - s_L)^2 \mu_{\mathrm{cl}}^2$. Since $s_L s_R \le 0 \implies (s_R - s_L)^2 \ge \langle\hat{S}^2\rangle$, \eqref{eq:tur-general} holds; at $s_R = -s_L$, $(s_R - s_L)^2/\langle\hat{S}^2\rangle = 4$ and $I(A{:}B) \ge 2(1 - e^{-\langle\hat{N}_{\mathrm{ent}}\rangle})$ yield \eqref{eq:tur-symmetric}.
+\end{proof}
+
+\section{\texorpdfstring{$2{+}1\mathrm{D}$}{2+1D} Draining-Bathtub Horizons, Digamma Proof, and Physical Benchmarks}\label{sec:pillar5}
+
+On the $2{+}1\mathrm{D}$ draining-bathtub acoustic metric \cite[Eqs.~(3.6), (3.10)--(3.12), (5.2)]{DSL26} (areal mass density $\rho_0$, sound speed $c_{s0}$, radial drain $v_0^r = -\frac{c_{s0} r_h}{r}$, circulation $v_0^\phi = \frac{\bar{l}\, c_{s0} r_h}{r}$, dimensionless $\bar{r} = r/r_h \ge 1$, $\kappa_{\mathrm{ac}} = \frac{c_{s0}}{r_h}$, $T_H^{\mathrm{ac}} = \frac{\hbar c_{s0}}{2\pi k_B r_h}$, $\Omega_H^{\mathrm{ac}} = \frac{\bar{l}\, c_{s0}}{r_h}$), Datta, Syu, and Lee solved the static ($\omega = 0$) radial ODE \cite[Eq.~(6.6)]{DSL26} in $z = \bar{r}^{-2}$ ($\alpha = \frac{|m|}{2}$, $\beta = \frac{i m\bar{l}}{2}$, $a = 1 + \alpha + \beta$, $b = \alpha + \beta$) to obtain \cite[Eq.~(6.9)]{DSL26}. Retaining both the non-logarithmic digamma terms $\operatorname{Im}[\psi(a)+\psi(b)]$ and the finite $(1-z)^\beta$ polynomial tail in \cite[Eq.~(6.9)]{DSL26} under our static response definition yields $\nu_m^{\mathrm{phys}}(0) = \lim_{\omega\to 0_+} \nu_m^{(1)}(\omega, \bar{l})$ matching \cite[Eq.~(6.31)]{DSL26} identically (compared with $\nu_m^{(0)} = 0$ in \cite[Eq.~(6.13)]{DSL26} when isolating the real $-2\ln\bar{r}$ coefficient in \cite[Eq.~(6.11)]{DSL26} alone; cf.\ \cite[Eqs.~(6.30), (6.35)]{DSL26}); we flag this static-limit comparison for the authors' confirmation (\texttt{verify.py}, \texttt{M4\_ABH\_2608}).
+
+\begin{theorem}[Exact Digamma Reflection Identity Unifying \cite{DSL26} Eqs.~(6.9) and (6.31) \vtag]\label{thm:digamma-2608}
+Let $R_{0,m}^{\mathrm{in}}(z) = z^\alpha (1 - z)^\beta\, {}_2F_1(a, b; 1 + 2\beta; 1 - z)$ be the $\mathcal{H}^+$-ingoing static solution in \cite[Eq.~(6.9)]{DSL26}, normalized by $A_{\mathrm{grow}} = \frac{\Gamma(1 + 2\beta)\Gamma(|m|)}{\Gamma(a)\Gamma(b)}$, with $\mathcal{P}_{|m|}(\bar{l}) \equiv \frac{(-1)^{|m|}\Gamma(a)\Gamma(b)}{\Gamma(|m|)\Gamma(|m|+1)\Gamma(a-|m|)\Gamma(b-|m|)} \in \R$ and $\delta_{|m|} \equiv \frac{im\bar{l} - |m|}{2}$.
+\begin{enumerate}
+\item All intermediate powers $z^1, \dots, z^{|m|-1}$ of $(1 - z)^\beta \sum_{n=0}^{|m|-1}\frac{(a-|m|)_n(b-|m|)_n}{n!(1-|m|)_n} z^n$ and the logarithmic coefficient $-2\mathcal{P}_{|m|}(\bar{l})\ln\bar{r}$ are purely real, while $R_{0,m}^{\mathrm{up}}(z) = z^\alpha(1 - z)^\beta\, {}_2F_1(a, b; 1 + |m|; z)$ is purely real for all $z \in (0, 1)$.
+\item By Euler's digamma reflection identity $2i\operatorname{Im}[\psi(a) + \psi(b)] = \sum_{k=1}^{|m|}\big(\frac{1}{a - k} + \frac{1}{b - k}\big) + 2\pi\cot(\pi\bar{b})$ ($\bar{b} = \frac{|m| - im\bar{l}}{2}$), the rational Pochhammer sum cancels the $O(z^{|m|})$ imaginary polynomial tail of $(1 - z)^\beta$ identically, leaving the exact static imaginary response equal to \cite[Eq.~(6.31)]{DSL26} across all $m \in \Z \setminus \{0\}$ and $\bar{l} \in \R$:
+\begin{equation}\label{eq:digamma-unify}
+  \nu_m^{\mathrm{phys}}(0) = -\pi\mathcal{P}_{|m|}(\bar{l})\operatorname{Im}\cot(\pi\bar{b}) = -\frac{|\delta_{|m|}|^2\, \big|\Gamma(-\delta_{|m|})\big|^4}{2\pi |m|\, \big((|m| - 1)!\big)^2}\sinh(\pi m\bar{l}) = \lim_{\omega \to 0_+} \nu_m^{(1)}(\omega, \bar{l}).
+\end{equation}
+In particular, at $\bar{l} = 1, m = 2$, $\nu_2^{\mathrm{phys}}(0) = -\pi\coth\pi = -3.153348094937162348\dots$ ($80$-digit residual $0.0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $1 - \bar{a} = b - |m|$ and $1 - \bar{b} = a - |m|$, applying $\psi(\bar{w}) = \psi(1 - \bar{w}) - \pi\cot(\pi\bar{w})$ and $\cot(\pi\bar{a}) = \cot(\pi\bar{b})$ gives $2i\operatorname{Im}[\psi(a) + \psi(b)] = [\psi(a) - \psi(a - |m|)] + [\psi(b) - \psi(b - |m|)] + 2\pi\cot(\pi\bar{b}) = \sum_{k=1}^{|m|}(\frac{1}{a-k} + \frac{1}{b-k}) + 2\pi\cot(\pi\bar{b})$. Because $R_{0,m}^{\mathrm{up}}$ is real by Euler's transformation ${}_2F_1(a,b;1+|m|;z) = (1-z)^{-2\beta}{}_2F_1(\bar{a},\bar{b};1+|m|;z)$, $\operatorname{Im}[R_{0,m}^{\mathrm{in}}/A_{\mathrm{grow}}]$ solves \cite[Eq.~(6.6)]{DSL26} without growing or logarithmic terms, forcing all $z^1, \dots, z^{|m|-1}$ imaginary terms to vanish and matching the total $z^{|m|}$ imaginary coefficient to the static Wronskian flux, which equals \eqref{eq:digamma-unify} for both even and odd $|m|$ (verified to $1.0795 \times 10^{-78}$ across $80$ digits in \texttt{verify.py}, \texttt{M4\_ABH\_2608}).
+\end{proof}
+
+\begin{theorem}[$2{+}1\mathrm{D}$ Draining-Bathtub Acoustic DSW Rates and Ambient Thermal Phonon Law]\label{thm:acoustic-dsw}
+Consider a stationary superposed probe at $(r_0, \phi_0)$ ($r_0 > r_h$, $\bar{r}_0 = r_0/r_h$) coupled via $S_{\mathrm{int}} = \int dt\,d^2\mathbf{x}\, \Delta J_{\mathrm{ac}}(\mathbf{x})\delta\Phi(\mathbf{x})$ with zero monopole ($\int d^2\mathbf{x}\,\Delta J_{\mathrm{ac}} = 0$).
+\begin{enumerate}
+\item \emph{Exact radial ($m = 0$) and real azimuthal ($|m| = 1, 2$) acoustic DSW rates \vtag:} A radial dipole $\Delta\mu_r$ gives the $\bar{l}$-independent rate $\Gamma_{\mathrm{dec}}^{\mathrm{ac},(m=0)} = \frac{(\Delta\mu_r)^2}{4\pi^2\hbar\rho_0 r_0^2(1 - r_h^2/r_0^2)^2}$. For a real azimuthal dipole $\delta J(r, \phi) = -\frac{\Delta\mu_\phi}{r_0^2}\delta(r - r_0)\delta'(\phi)$ ($\delta J_{\pm 1} = \mp\frac{i\Delta\mu_\phi}{2\pi r_0^2}\delta(r - r_0)$), summing both $m = \pm 1$ sectors at $r_0 \gg r_h$ yields the exact $\frac{1}{4\pi\hbar\rho_0}$ ($\frac{1}{32}$) normalization:
+\begin{align}
+  \Gamma_{\mathrm{dec}}^{\mathrm{ac,azim}}(r_0, \Delta\mu_\phi; \bar{l}) &= \frac{(\Delta\mu_\phi)^2 r_h^2}{4\pi\hbar\rho_0 r_0^4}\,|\nu_1(\bar{l})|\coth(\pi\bar{l}) \nonumber\\
+  &= \frac{(\Delta\mu_\phi)^2 r_h^2}{32\hbar\rho_0 r_0^4}\,(1 + \bar{l}^2)\left[1 + \tanh^2\!\left(\frac{\pi\bar{l}}{2}\right)\right]\left(1 + O\!\left(\frac{r_h^2}{r_0^2}\right)\right), \label{eq:acoustic-azim}
+\end{align}
+and for a real $m = \pm 2$ quadrupole $\Delta Q_2$, $\Gamma_{\mathrm{dec}}^{\mathrm{ac},(|m|=2)} = \frac{(\Delta Q_2)^2 r_h^4}{4\pi\hbar\rho_0 r_0^8}|\nu_2(\bar{l})|\coth(2\pi\bar{l})$, growing unboundedly as $\bar{l}^2$ and $\bar{l}^4$ for $\bar{l} \gg 1$ (since giant vortices face no cosmic-censorship bound $\bar{l} \le 1$).
+\item \emph{Exact $2{+}1\mathrm{D}$ ambient thermal phonon scaling ($T_{\mathrm{amb}} > 0$) \vtag:} Incoming $\mathcal{I}^-$ cylindrical Bessel modes in $2{+}1\mathrm{D}$ have low-frequency spectral density $|J_{|m|}(\omega r_0/c_{s0})|^2 \propto \omega^{2|m|}$. Against a thermal bath $\coth\!\big(\frac{\hbar\omega}{2k_B T_{\mathrm{amb}}}\big) \simeq \frac{2k_B T_{\mathrm{amb}}}{\hbar\omega}$, $\mathcal{I}^-$ thermal phonons produce \emph{linear-in-$T$} dephasing ($\propto k_B T_{\mathrm{amb}} T$) at $m = 0$, \emph{logarithmic-in-$T$} dephasing $\propto k_B T_{\mathrm{amb}}\ln(T/\mathcal{T}_{\mathrm{sw}})$ at $|m| = 1$ (verified via warning-free Filon quadrature: $23.025853$ vs.\ $T_{\mathrm{amb}}\ln 10 = 23.025851$ per decade at $T_{\mathrm{amb}} = 10$), and $T^0$ switching constants for $|m| \ge 2$.
+\item \emph{Astrophysical and laboratory quantitative benchmarks \ctag:} Tables~\ref{tab:astro-a} and~\ref{tab:lab-b} report the exact SI figures from \texttt{logs/verification\_results.json} across five astrophysical Kerr systems (both Config~D and Config~A) and three $2{+}1\mathrm{D}$ acoustic platforms under both constant-$c_{s0}$ ($\Delta\mu_\phi = \rho_0 c_{s0}\sigma_{\mathrm{imp}} d_{\mathrm{imp}}$) and local flow speed $v_0(r_0) = \frac{r_h}{r_0}\sqrt{1 + \bar{l}^2}\,c_{s0}$ ($\Delta\mu_\phi^{(v_0)} = \rho_0 v_0(r_0)\sigma_{\mathrm{imp}} d_{\mathrm{imp}}$) scalings.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Global $\mathcal{H}^-$ symplectic flux with $\sqrt{q_{1\mathrm{D}}}\,d\bar{\phi} = \frac{\rho_0 r_h}{c_{s0}}\,d\bar{\phi}$ and local SK FDT agree to $2.574 \times 10^{-85}$; summing $m = +1$ and $m = -1$ with $|\delta J_{\pm 1}| = \frac{\Delta\mu_\phi}{2\pi r_0^2}\delta(r - r_0)$ and $|\nu_1(\bar{l})|\coth(\pi\bar{l})/(4\pi) = \frac{1}{32}(1 + \bar{l}^2)[1 + \tanh^2(\pi\bar{l}/2)]$ (agreement $2.636 \times 10^{-82}$) gives \eqref{eq:acoustic-azim}. Replacing $3{+}1\mathrm{D}$ spherical $j_\ell(\omega r_0)^2 \propto \omega^{2\ell}$ ($\rho^{\mathcal{I}} \propto \omega^{2\ell+1}$) by $2{+}1\mathrm{D}$ cylindrical $\int d^2k\,\delta(\omega - c_{s0} k)|J_m(k r_0)|^2 \propto \omega^{2|m|+1}/\omega = \omega^{2|m|}$ gives $\int_0^{1/\mathcal{T}_{\mathrm{sw}}} d\omega\,\omega^{2|m|}\frac{\sin^2(\omega T/2)}{\omega^2}\frac{2k_B T_{\mathrm{amb}}}{\hbar\omega} \propto T$ ($m = 0$) and $\propto \ln(T/\mathcal{T}_{\mathrm{sw}})$ ($|m| = 1$).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+System ($r_0 = 10 r_g$) & $M/M_\odot$ & $\chi$ & $r_g\,[\mathrm{m}]$ & $T_H\,[\mathrm{K}]$ & $T_{\mathrm{brk}}\,[\mathrm{K}]$ & $\Gamma_{\mathrm{EM}}^{m=0}\,[\mathrm{Hz}]$ & $\Gamma_{\mathrm{EM}}^{|m|=1}\,[\mathrm{Hz}]$ & $T_D^{\mathrm{EM},1}\,[\mathrm{s}]$ \\
+\midrule
+Sgr A* & $4.15\mathrm{e}6$ & $0.9$ & $6.12818\mathrm{e}9$ & $9.02668\mathrm{e}{-15}$ & $1.2996\mathrm{e}{-102}$ & $3.34127\mathrm{e}{-31}$ & $1.14071\mathrm{e}{-29}$ & $8.76648\mathrm{e}28$ \\
+M87* & $6.5\mathrm{e}9$ & $0.9$ & $9.59835\mathrm{e}12$ & $5.76319\mathrm{e}{-18}$ & $3.38231\mathrm{e}{-112}$ & $8.69591\mathrm{e}{-41}$ & $2.96879\mathrm{e}{-39}$ & $3.36838\mathrm{e}38$ \\
+Cygnus X-1 & $21.2$ & $0.9985$ & $31305.4$ & $3.02157\mathrm{e}{-10}$ & $9.74868\mathrm{e}{-87}$ & $4.96719\mathrm{e}{-18}$ & $9.49326\mathrm{e}{-14}$ & $1.05338\mathrm{e}13$ \\
+$10\,M_\odot$ Thorne & $10.0$ & $0.998$ & $14766.7$ & $7.3369\mathrm{e}{-10}$ & $9.28866\mathrm{e}{-86}$ & $7.28388\mathrm{e}{-17}$ & $9.04077\mathrm{e}{-13}$ & $1.1061\mathrm{e}12$ \\
+$10\,M_\odot$ ultra-ext. & $10.0$ & $1{-}10^{-8}$ & $14766.7$ & $1.74491\mathrm{e}{-12}$ & $9.28866\mathrm{e}{-86}$ & $8.15586\mathrm{e}{-25}$ & $\mathbf{9.05888\mathrm{e}{-13}}$ & $\mathbf{1.10389\mathrm{e}12}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+System ($r_0 = 10 r_g$) & $\Upsilon_{1,1}(\chi)$ & $\Upsilon_{2,0}(\chi)$ & $\Upsilon_{2,2}(\chi)$ & $\Gamma_{\mathrm{GR},\mathrm{ref}}^{m=0}\,[\mathrm{Hz}]$ & $\Gamma_{\mathrm{GR},\mathrm{ref}}^{|m|=2}\,[\mathrm{Hz}]$ (Cfg.~D) & $\Gamma_{\mathrm{GR},\mathrm{Cfg\,A}}^{|m|=2}\,[\mathrm{Hz}]$ (Cfg.~A) \\
+\midrule
+Sgr A* & $2.82745$ & $0.0157356$ & $19.3962$ & $1.46712\mathrm{e}{-38}$ & $1.80842\mathrm{e}{-35}$ & $3.61684\mathrm{e}{-35}$ \\
+M87* & $2.82745$ & $0.0157356$ & $19.3962$ & $1.55647\mathrm{e}{-54}$ & $1.91855\mathrm{e}{-51}$ & $3.8371\mathrm{e}{-51}$ \\
+Cygnus X-1 & $3.13688$ & $4.92027\mathrm{e}{-7}$ & $25.0386$ & $1.31866\mathrm{e}{-16}$ & $6.71049\mathrm{e}{-9}$ & $1.3421\mathrm{e}{-8}$ \\
+$10\,M_\odot$ Thorne & $3.13531$ & $1.0094\mathrm{e}{-6}$ & $25.0073$ & $1.15847\mathrm{e}{-14}$ & $2.87005\mathrm{e}{-7}$ & $5.7401\mathrm{e}{-7}$ \\
+$10\,M_\odot$ ultra-ext. & $3.14159$ & $5.65685\mathrm{e}{-20}$ & $25.1327$ & $6.49229\mathrm{e}{-28}$ & $\mathbf{2.88445\mathrm{e}{-7}}$ & $\mathbf{5.7689\mathrm{e}{-7}}$ \\
+\bottomrule
+\end{tabular}
+\caption{Table~A: Astrophysical Kerr decoherence rates at $r_0 = 10 r_g$ ($\theta_0 = 0$; EM: $q = e, d = 1\,\mathrm{m}$; GR: $m_0 = 1\,\mathrm{kg}, d = 1\,\mathrm{m}$ for both unit-Frobenius Config~D and opposing-dumbbell Config~A; verbatim from \texttt{logs/verification\_results.json}).}
+\label{tab:astro-a}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$2{+}1\mathrm{D}$ Platform ($\bar{l}=1, r_0=3r_h$) & $r_h\,[\mathrm{m}]$ & $c_{s0}\,[\mathrm{m/s}]$ & $(\sigma_{\mathrm{imp}}, d_{\mathrm{imp}})$ & $\kappa_{\mathrm{ac}}\,[\mathrm{Hz}]$ & $T_H^{\mathrm{ac}}\,[\mathrm{K}]$ & $T_{\mathrm{amb}}/T_H^{\mathrm{ac}}$ \\
+\midrule
+$^{87}\mathrm{Rb}$ BEC 2D pancake & $1.0\mathrm{e}{-5}$ & $0.001$ & $(0.5\,\mu\mathrm{m}, 1\,\mu\mathrm{m})$ & $100.0$ & $1.21566\mathrm{e}{-10}$ & $82.26$ \\
+Superfluid $^4\mathrm{He}$ ($e^-$ bubble)$^\dagger$ & $0.01$ & $0.1$ & $(2\,\mathrm{nm}, 100\,\mathrm{nm})$ & $10.0$ & $1.21566\mathrm{e}{-11}$ & $8.226\mathrm{e}10$ \\
+Superfluid $^4\mathrm{He}$ ($0.1\,\mathrm{mm}$ paddle)$^\dagger$ & $0.01$ & $0.1$ & $(0.1\,\mathrm{mm}, 0.5\,\mathrm{mm})$ & $10.0$ & $1.21566\mathrm{e}{-11}$ & $8.226\mathrm{e}10$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$2{+}1\mathrm{D}$ Platform ($\bar{l}=1, r_0=3r_h$) & $\Gamma_{c_{s0}}^{|m|=1}\,[\mathrm{Hz}]$ & $T_{D,c_{s0}}^{|m|=1}\,[\mathrm{s}]$ & $\Gamma_{c_{s0}}^{|m|=2}\,[\mathrm{Hz}]$ & $\Gamma_{v_0(r_0)}^{|m|=1}\,[\mathrm{Hz}]$ & $T_{D,v_0(r_0)}^{|m|=1}\,[\mathrm{s}]$ \\
+\midrule
+$^{87}\mathrm{Rb}$ BEC 2D pancake & $\mathbf{0.0486034}$ & $\mathbf{20.5747}$ & $1.3085\mathrm{e}{-5}$ & $\mathbf{0.0108007}$ & $\mathbf{92.5862}$ \\
+Superfluid $^4\mathrm{He}$ ($e^-$ bubble)$^\dagger$ & $\mathbf{78.1341}$ & $\mathbf{0.0127985}$ & $2.10352\mathrm{e}{-10}$ & $\mathbf{17.3631}$ & $\mathbf{0.0575933}$ \\
+Superfluid $^4\mathrm{He}$ ($0.1\,\mathrm{mm}$ paddle)$^\dagger$ & $4.88338\mathrm{e}18$ & $2.04776\mathrm{e}{-19}$ & $3.28675\mathrm{e}14$ & $1.0852\mathrm{e}18$ & $9.21493\mathrm{e}{-19}$ \\
+\bottomrule
+\end{tabular}
+\caption{Table~B: Reconciled $2{+}1\mathrm{D}$ draining-bathtub acoustic horizon benchmarks using exact $\frac{1}{4\pi\hbar\rho_0}$ ($\frac{1}{32}$) real-dipole normalization ($|\nu_1(1)| = 1.4406595$, $|\nu_2(1)| = \pi\coth\pi = 3.1533481$, $v_0(r_0)/c_{s0} = \frac{\sqrt{2}}{3} = 0.471405$; verbatim from \texttt{logs/verification\_results.json}). $^\dagger$Caveat: in superfluid $^4\mathrm{He}$ at $T_{\mathrm{amb}} \sim 1\,\mathrm{K}$, $T_{\mathrm{amb}}/T_H^{\mathrm{ac}} = 8.226 \times 10^{10} \gg 1$ (vs.\ $82.26$ in a $10\,\mathrm{nK}$ BEC), so incoming $\mathcal{I}^-$ thermal phonons add a spin-independent $\ln(T/\mathcal{T}_{\mathrm{sw}})$ background at $|m|=1$ that must be subtracted by comparing $\bar{l} > 0$ against a pure radial drain $\bar{l} = 0$.}
+\label{tab:lab-b}
+\end{table}
+
+\appendix
+\section{Primary-Source Convention Comparisons and Clean-Room Verification Summary}\label{app:comparisons}
+
+Table~\ref{tab:convention-map} summarizes all primary-source convention comparisons and rendered PDF equation citations verified directly against the published/preprint sources and cross-checked in \texttt{verify.py} ($96 / 96$ checks passed, $0$ failures, $0$ skipped assertions; Table~\ref{tab:verify-summary}). All comparisons with external works reflect evaluations under our locked conventions (\S\ref{subsec:conventions}) and are flagged for the respective authors' confirmation.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{9.3cm}@{}}
+\toprule
+Primary Source & Rendered PDF Location & Convention / Normalization Comparison (Flagged for Confirmation) \\
+\midrule
+DSW I \cite{DSW22} & Eq.~(14) vs.\ Eq.~(15) & Under $[M,L,T]$ SI restoration matching Eq.~(15), the rate prefactor carries $c^6$ in the denominator (vs.\ $c^5$ printed in Eq.~(14); \texttt{M1\_Dims :: DSW1\_Eq14\_vs\_Eq15\_c6\_dimensional\_check}). \\
+Gralla--Wei \cite{GW23} & \S IV fn.; Eqs.~(138), (142), (155), (156) & Extends $\xi_H$-invariant on-axis scope to $\partial_t$-stationary $m \ne 0$ (\texttt{M4\_Superradiance}); Killing-time Fourier normalization matching Eq.~(142) gives $\frac{1}{4\pi^2}$ in \eqref{eq:Cm-s1} without the extra $\frac{1}{2\pi}$ in Eq.~(138) (\texttt{M1\_Crosswalk}); Meissner is Eq.~(155), Rindler is Eq.~(156). \\
+DKSW IV \cite{DKSW25} & Eq.~(5) vs.\ Eq.~(29) & Under local Unruh normalization matching Eq.~(29), we retain the $\frac{1}{2\pi}$ prefactor (compared with introductory Eq.~(5); \texttt{M1\_Crosswalk}). \\
+WGDC \cite{WGDC24} & \S1 Eq.~(8) vs.\ \S5 & Under Heaviside--Lorentz conventions matching \S5 ($e^2 \to q_{\mathrm{HL}}^2$), we obtain $\frac{1}{3\pi}$ (compared with $\frac{1}{6\pi}$ in \S1 Eq.~(8); \texttt{M1\_Crosswalk :: EM\_Rindler\_WGDC\_eq\_GW156}). \\
+Biggs--Trezzi \cite{BT26} & \S1 (\emph{Generalizations}, fn.~5) & Near-extremal Kerr scope \& $\tau_{\mathrm{SR}} \ll E_{\mathrm{brk}}^{-1}$ caveat appear in \S1 fn.~5 (paper ends at \S5; \texttt{M3\_Limit4\_Schwarzian}). \\
+Luo--Pando Zayas \cite{LPZ26} & Eqs.~(3.13), (3.28), (3.32), (4.28), (4.72), (4.77) & Minimal JT + $U(1)$ near-zone assumes $\omega_{\mathrm{eff}} r_0 \ll 1$; static $|\tilde{\omega}|r_0 = |m|/2 = O(1)$ makes subleading $O(\epsilon_Q)$ model-dependent (\texttt{M3\_Limit4\_Schwarzian}). \\
+Kobayashi \cite{Kob26} & Eqs.~(4.1)--(4.2), (E.4)--(E.8) & Formulated for Schwarzschild ($S = 0$); Eq.~(E.8) defines unit-Frobenius Config~D ($C_{\mathrm{geom}} = \frac{2}{5\pi}$; \texttt{M1\_QuadrupoleConfigs}). \\
+Fahn--Pesci \cite{FP26} & Eqs.~(2), (3), (5) & Direct evaluation of Eq.~(5) at $\omega_c T_1 = 1$ yields $0.02429801\,C\kappa$ (compared with $0.04859602\,C\kappa$ in Eq.~(5), alongside the $\omega_c T_1 \gg 1$ regime of Eqs.~(2)--(3); \texttt{M4\_HWZ\_TUR :: FahnPesci\_2605.19588\_Eq5\_integral\_comparison}). \\
+GYH \cite{GYH26} & Eqs.~(10), (20), (23) \& End Matter & Symmetric cross-term $2$, $\langle\hat{N}_{\mathrm{ent}}\rangle = 4\langle\hat{N}_{\mathrm{GYH}}\rangle$, and $\chi_{12} \in C_0^\infty$ give $\frac{4}{\langle\hat{N}_{\mathrm{ent}}\rangle} > 4(1-I/2)$ (vs.\ $\frac{1}{4\langle\hat{N}\rangle}$, $\frac{1}{4}(1-I/2)$ on step cut; \texttt{M4\_HWZ\_TUR}). \\
+Mondal--Prabhu \cite{MP26}; KKFS \cite{KKFS26} & \cite[Eqs.~(3.5), (4.11)--(4.12)]{MP26}; \cite[Eqs.~(1.6), (2.48)]{KKFS26} & Factor-of-$2$ horizon symplectic/flux prefactor convention comparison relative to canonical $T_{VV}^{\mathrm{grav}} = \frac{1}{8\pi G}\sigma_{AB}\sigma^{AB}$ (\texttt{M1\_Crosswalk}). \\
+Datta--Syu--Lee \cite{DSL26} & Eqs.~(6.9), (6.11), (6.13), (6.30), (6.31), (6.35) & Retaining $\operatorname{Im}[\psi(a)+\psi(b)]$ and $(1-z)^\beta$ tail in Eq.~(6.9) yields Eq.~(6.31) identically (vs.\ $\nu_m^{(0)} = 0$ in Eq.~(6.13) from $-2\ln\bar{r}$ in Eq.~(6.11) alone; \texttt{M4\_ABH\_2608}). \\
+\bottomrule
+\end{tabular}
+\caption{Primary-source convention comparisons and verified rendered PDF equation locations (flagged for the respective authors' confirmation).}
+\label{tab:convention-map}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}l>{\raggedright\arraybackslash}p{8.6cm}l@{}}
+\toprule
+Verification Module in \texttt{verify.py} & Checks & Worst-Case Residual / Key Metric & Status \\
+\midrule
+\texttt{M1\_Dims} \& \texttt{M1\_Crosswalk} & $41 / 41$ & Exact symbolic $[M,L,T,\Theta,Q]$, $5$-paper EM $0.0$, $\frac{1}{32\pi G}$ EH, STF Parseval $0$ & PASS \\
+\texttt{M1\_QuadrupoleConfigs} \& \texttt{Strut} & $2 / 2$ & Configs A--E exact; transverse strut $0$, off-axis radial-$\phi$ relative $h_{00} = 3GM/r_0$ & PASS \\
+\texttt{M2\_Analytics}, \texttt{StaticODE}, \texttt{FiniteODE} & $10 / 10$ & $70$ static ODEs ($4.66\mathrm{e}{-82}$), $63$ finite-$\omega$ ODEs ($6.28\mathrm{e}{-11}$ at $\omega M = 10^{-11}$), BDF & PASS \\
+\texttt{M2\_NHEK}, \texttt{M2\_Domain}, \texttt{M2\_FiniteR0} & $10 / 10$ & $\omega_{\mathrm{crit}} M \ge 0.482612$, ergosphere $\Omega_{\min} > 0$, $r_{\mathrm{crit}} = (1+\sqrt{2})M$, GW sums $< 10^{-58}$ & PASS \\
+\texttt{M3\_Limit1}--\texttt{Limit6} \& \texttt{Schwarzian} & $19 / 19$ & Meissner Eq.~(155) $3.55\mathrm{e}{-66}$, RN gap $0$, \texttt{c\_shift} flip, $\tau_{\mathrm{SR}} = 4.93\,\mathrm{s} \ll E_{\mathrm{brk}}^{-1}$ & PASS \\
+\texttt{M4\_Superradiance}, \texttt{Positivity}, \texttt{TUR} & $8 / 8$ & $336$-pt positivity $\ge 0$, GYH Eq.~(10) $4/\langle\hat{N}_{\mathrm{ent}}\rangle$, FP Eq.~(5) $0.02429801$, $\kappa\to 0$ $3.75\mathrm{e}{-13}$ & PASS \\
+\texttt{M4\_ABH\_2608} \& \texttt{M4\_Estimates} & $6 / 6$ & Eq.~(6.9)+tail = Eq.~(6.31) ($1.08\mathrm{e}{-78}$), $\frac{1}{32}$ norm ($2.64\mathrm{e}{-82}$), Filon $\ln T$, Tables A \& B & PASS \\
+\midrule
+\textbf{Total} & $\mathbf{96 / 96}$ & \textbf{$0$ failures, $0$ skipped assertions} & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\caption{Summary of all $96$ automated verification checks in \texttt{verify.py}.}
+\label{tab:verify-summary}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BJ85}
+J.~Bi\v{c}\'ak and V.~Jani\v{s},
+\emph{Magnetic fluxes across black holes},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{212} (1985), 899--915.
+
+\bibitem{BM24}
+A.~Biggs and J.~Maldacena,
+\emph{Comparing the decoherence effects due to black holes versus ordinary matter},
+arXiv:2405.02227, 2024.
+
+\bibitem{BT26}
+A.~Biggs and L.~Trezzi,
+\emph{Not all black holes decohere quantum superpositions},
+arXiv:2605.23880, 2026.
+
+\bibitem{CO12}
+M.~Casals and A.~C. Ottewill,
+\emph{Canonical quantization of the electromagnetic field on the Kerr background},
+Phys.\ Rev.\ D \textbf{86} (2012), 024021, arXiv:1112.2695.
+
+\bibitem{CGZ16}
+M.~Casals, S.~E. Gralla, and P.~Zimmerman,
+\emph{Horizon instability of extremal Kerr black holes: Nonaxisymmetric modes and enhanced growth rate},
+Phys.\ Rev.\ D \textbf{94} (2016), 064003, arXiv:1606.08505.
+
+\bibitem{CDI21}
+P.~Charalambous, S.~Dubovsky, and M.~M. Ivanov,
+\emph{On the vanishing of Love numbers for Kerr black holes},
+J.\ High Energy Phys.\ \textbf{05} (2021), 038, arXiv:2102.08917.
+
+\bibitem{Chi21}
+H.~S. Chia,
+\emph{Tidal deformation and dissipation of rotating black holes},
+Phys.\ Rev.\ D \textbf{104} (2021), 024013, arXiv:2010.07300.
+
+\bibitem{DSW22}
+D.~L. Danielson, G.~Satishchandran, and R.~M. Wald,
+\emph{Black holes decohere quantum superpositions},
+Int.\ J.\ Mod.\ Phys.\ D \textbf{31} (2022), 2241003, arXiv:2205.06279.
+
+\bibitem{DSW23}
+D.~L. Danielson, G.~Satishchandran, and R.~M. Wald,
+\emph{Killing horizons decohere quantum superpositions},
+Phys.\ Rev.\ D \textbf{108} (2023), 025007, arXiv:2301.00026.
+
+\bibitem{DSW24}
+D.~L. Danielson, G.~Satishchandran, and R.~M. Wald,
+\emph{Local description of decoherence of quantum superpositions by black holes and other bodies},
+Phys.\ Rev.\ D \textbf{111} (2025), 025014, arXiv:2407.02567.
+
+\bibitem{DKSW25}
+D.~L. Danielson, J.~Kudler-Flam, G.~Satishchandran, and R.~M. Wald,
+\emph{Horizons as optimal purifiers},
+arXiv:2501.04773, 2025.
+
+\bibitem{DS25}
+D.~L. Danielson and G.~Satishchandran,
+\emph{Soft quantum information and horizon decoherence},
+arXiv:2512.20754, 2025.
+
+\bibitem{DMP11}
+C.~Dappiaggi, V.~Moretti, and N.~Pinamonti,
+\emph{Rigorous construction and Hadamard property of the Unruh state in Schwarzschild spacetime},
+Adv.\ Theor.\ Math.\ Phys.\ \textbf{15} (2011), 355--447, arXiv:0907.1034.
+
+\bibitem{DSL26}
+S.~Datta, W.-C. Syu, and D.-S. Lee,
+\emph{Dynamical Love numbers of analogue rotating black holes and white holes},
+arXiv:2608.23496, 2026.
+
+\bibitem{FP26}
+M.~Fahn and A.~Pesci,
+\emph{Entangling photons in horizon decoherence and black hole thermodynamics},
+arXiv:2605.19588, 2026.
+
+\bibitem{GYH26}
+K.~Gallock-Yoshimura and Y.~Hasegawa,
+\emph{Trade-off relation for dynamical black hole entropy fluctuations},
+arXiv:2605.26214, 2026.
+
+\bibitem{GLR20}
+W.~D. Goldberger, J.~Li, and I.~Z. Rothstein,
+\emph{Non-conservative effects on spinning black holes from world-line effective field theory},
+J.\ High Energy Phys.\ \textbf{06} (2021), 053, arXiv:2012.14869.
+
+\bibitem{GW23}
+S.~E. Gralla and H.~Wei,
+\emph{Decoherence from horizons: General formulation and rotating black holes},
+Phys.\ Rev.\ D \textbf{109} (2024), 065031, arXiv:2311.11461.
+
+\bibitem{HH72}
+S.~W. Hawking and J.~B. Hartle,
+\emph{Energy and angular momentum flow into a black hole},
+Commun.\ Math.\ Phys.\ \textbf{27} (1972), 283--290.
+
+\bibitem{HWZ24}
+S.~Hollands, R.~M. Wald, and V.~G. Zhang,
+\emph{Entropy of dynamical black holes},
+Phys.\ Rev.\ D \textbf{110} (2024), 024070, arXiv:2402.00818.
+
+\bibitem{KW91}
+B.~S. Kay and R.~M. Wald,
+\emph{Theorems on the uniqueness and thermal properties of stationary, nonsingular, quasifree states on spacetimes with a bifurcate Killing horizon},
+Phys.\ Rep.\ \textbf{207} (1991), 49--136.
+
+\bibitem{KLK75}
+A.~R. King, J.~P. Lasota, and W.~Kundt,
+\emph{Black holes and magnetic fields},
+Phys.\ Rev.\ D \textbf{12} (1975), 3037--3042.
+
+\bibitem{KKFS26}
+M.~S. Klinger, J.~Kudler-Flam, and G.~Satishchandran,
+\emph{Generalized entropy and edge modes of rotating black holes},
+arXiv:2601.07910, 2026.
+
+\bibitem{Kob26}
+H.~Kobayashi,
+\emph{Schwinger--Keldysh worldline effective field theory for quantum black holes},
+arXiv:2610.39243, 2026.
+
+\bibitem{LTC21}
+A.~Le~Tiec and M.~Casals,
+\emph{Spinning black holes fall in Love},
+Phys.\ Rev.\ Lett.\ \textbf{126} (2021), 131102, arXiv:2007.00214.
+
+\bibitem{Li24}
+R.~Li,
+\emph{Decoherence of quantum superpositions by Reissner--Nordstr\"om black holes},
+arXiv:2411.04734, 2024.
+
+\bibitem{LMW25}
+R.~Li, Z.-X. Man, and J.~Wang,
+\emph{Decoherence of quantum superposition near extremal Reissner--Nordstr\"om black holes with quantum gravity corrections},
+arXiv:2505.07480, 2025.
+
+\bibitem{LPZ26}
+S.~Luo and L.~A. Pando~Zayas,
+\emph{Quantum-corrected evaporation and absorption of near-extremal rotating black holes},
+arXiv:2601.06720, 2026.
+
+\bibitem{MP26}
+M.~Mondal and K.~Prabhu,
+\emph{Semiclassical von Neumann entropy and dynamical black hole entropy},
+arXiv:2603.02320, 2026.
+
+\bibitem{Pag76}
+D.~N. Page,
+\emph{Particle emission rates from a black hole: Massless particles from an uncharged, nonrotating hole},
+Phys.\ Rev.\ D \textbf{13} (1976), 198--206; II.\ \emph{Massless particles from a rotating hole}, Phys.\ Rev.\ D \textbf{14} (1976), 3260--3273.
+
+\bibitem{PT73}
+W.~H. Press and S.~A. Teukolsky,
+\emph{Perturbations of a rotating black hole. II. Dynamical stability of the Kerr metric},
+Astrophys.\ J.\ \textbf{185} (1973), 649--673.
+
+\bibitem{Ser26}
+A.~Seraj,
+\emph{Multiscale horizon dynamics, tidal torque, and dynamical entropy of Kerr black holes},
+arXiv:2608.10093, 2026.
+
+\bibitem{Teu73}
+S.~A. Teukolsky,
+\emph{Perturbations of a rotating black hole. I. Fundamental equations for gravitational, electromagnetic, and neutrino-field perturbations},
+Astrophys.\ J.\ \textbf{185} (1973), 635--647.
+
+\bibitem{TP74}
+S.~A. Teukolsky and W.~H. Press,
+\emph{Perturbations of a rotating black hole. III. Interaction of the hole with gravitational and electromagnetic radiation},
+Astrophys.\ J.\ \textbf{193} (1974), 443--461.
+
+\bibitem{Unr76}
+W.~G. Unruh,
+\emph{Notes on black-hole evaporation},
+Phys.\ Rev.\ D \textbf{14} (1976), 870--892.
+
+\bibitem{VY24}
+M.~R. Visser and Z.~Yan,
+\emph{Properties of dynamical black hole entropy},
+J.\ High Energy Phys.\ \textbf{10} (2024), 029, arXiv:2403.07140.
+
+\bibitem{VY25}
+M.~R. Visser and Z.~Yan,
+\emph{Dynamical entropy of charged black objects},
+arXiv:2510.20747, 2025.
+
+\bibitem{Wald74}
+R.~M. Wald,
+\emph{Black hole in a uniform magnetic field},
+Phys.\ Rev.\ D \textbf{10} (1974), 1680--1685.
+
+\bibitem{Whi89}
+B.~F. Whiting,
+\emph{Mode stability of the Kerr black hole},
+J.\ Math.\ Phys.\ \textbf{30} (1989), 1301--1305.
+
+\bibitem{WGDC24}
+J.~Wilson-Gerow, A.~Dugad, and Y.~Chen,
+\emph{Decoherence by warm horizons: Accelerated observers and black holes},
+Phys.\ Rev.\ D \textbf{110} (2024), 045002, arXiv:2405.00804.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,114 @@
+===========================================================================
+OMA CARBON THEORETICAL-PHYSICS SWARM — UNIFIED VERIFICATION SUITE
+Precision: mpmath dps=80 (up to 260 for extremal series) | sympy=1.14.0
+===========================================================================
+
+=== MODULE 1: SYMBOLIC DIMENSIONAL ANALYSIS, CROSSWALKS, CONFIGS A-E & STRUT AUDIT ===
+  [PASS] M1_Dims :: gravitational_radius_rg_is_L | metric=L (tol=L) 
+  [PASS] M1_Dims :: surface_gravity_kappa_is_T^-1 | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: fine_structure_q^2/(eps0*hbar*c)_dimensionless | metric=1 (dimensionless) (tol=1) 
+  [PASS] M1_Dims :: Gamma_dec_s0_l0_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Gamma_dec_s0_l1_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Gamma_dec_s1_EM_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: DSW1_Eq14_vs_Eq15_c6_dimensional_check | metric=L T^-2 (tol=c^6 gives T^-1; c^5 gives L T^-2) 
+  [PASS] M1_Dims :: Gamma_dec_s2_GR_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Gamma_s0_hbar_c_1_units | metric=1/L (tol=L^-1) 
+  [PASS] M1_Dims :: Gamma_s1_hbar_c_1_units | metric=1/L (tol=L^-1) 
+  [PASS] M1_Dims :: Gamma_s2_hbar_c_1_units | metric=1/L (tol=L^-1) 
+  [PASS] M1_Dims :: kB_TH_is_Energy | metric=M L^2 T^-2 (tol=M L^2 T^-2) 
+  [PASS] M1_Dims :: chi_grav_omega_SI | metric=M L^2 T^2 (tol=M L^2 T^2) 
+  [PASS] M1_Dims :: N_grav_omega_SI | metric=M^2 L^4 T (tol=M^2 L^4 T) 
+  [PASS] M1_Dims :: Gamma_from_N_grav_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: chi_EM_omega_SI | metric=M^-1 T^2 Q^2 (tol=M^-1 T^2 Q^2) 
+  [PASS] M1_Dims :: N_EM_omega_SI_FDT | metric=L^2 T Q^2 (tol=L^2 T Q^2) 
+  [PASS] M1_Dims :: C_Sch_SI_equals_Energy^-1 | metric=M^-1 L^-2 T^2 (tol=M^-1 L^-2 T^2) 
+  [PASS] M1_Dims :: K_rot_and_moment_of_inertia_SI | metric=K_rot:M^-1 L^-2 T^2, I_rot:M L^2 (tol=Energy^-1, M L^2) 
+  [PASS] M1_Dims :: rho_E_q_and_Schwarzian_argument | metric=rho:M^-1 L^-2 T^2, C*E:1 (dimensionless), eps_Q:1 (dimensionless) (tol=Energy^-1, 1, 1) 
+  [PASS] M1_Dims :: Gamma_QG_RN_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Delta_S_HWZ_2nd_order_SI | metric=M L^2 T^-2 Theta^-1 (tol=M L^2 T^-2 Theta^-1) 
+  [PASS] M1_Dims :: HWZ_excess_variance_TUR_dimensionless | metric=1 (dimensionless) (tol=1) 
+  [PASS] M1_Dims :: Gamma_dec_ABH_2p1D_m0_radial_dipole_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Gamma_dec_ABH_2p1D_m1_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Dims :: Gamma_dec_ABH_2p1D_m2_SI | metric=T^-1 (tol=T^-1) 
+  [PASS] M1_Crosswalk :: EM_far_GW_eq_2BM | metric=0 (tol=0) common=M**3*d**2*q_SI**2/(3*pi**2*eps0*r0**6)
+  [PASS] M1_Crosswalk :: EM_far_GW_eq_FP | metric=0 (tol=0) 
+  [PASS] M1_Crosswalk :: EM_far_GW_eq_half_Li | metric=0 (tol=0) 
+  [PASS] M1_Crosswalk :: EM_Rindler_WGDC_eq_GW156 | metric=0 (tol=0) common=a_acc**3*d**2*q_SI**2/(12*pi**2*eps0)
+  [PASS] M1_Crosswalk :: scalar_dipole_pcan_4pi_pGW_identity | metric=0 (tol=0) 
+  [PASS] M1_Crosswalk :: EM_far_5paper_80digit_numerical | metric=0.0 (tol=< 1e-75) 
+  [PASS] M1_Crosswalk :: EM_Rindler_80digit_numerical | metric=0.0 (tol=< 1e-75) 
+  [PASS] M1_Crosswalk :: Einstein_Hilbert_null_horizon_1_over_32piG_prefactor | metric=1/(32*pi*G) (tol=1/(32*pi*G)) 
+  [PASS] M1_Crosswalk :: Kobayashi_EqE4_E_ij_traceless | metric=0 (tol=0) 
+  [PASS] M1_Crosswalk :: Kobayashi_EqE5_tidal_contraction_and_Hessian | metric=EE_diff=0, Hessian_exact=True (tol=0, True) 
+  [PASS] M1_Crosswalk :: STF_Parseval_decomposition_m0_m1_m2 | metric=0 (tol=0) 
+  [PASS] M1_Crosswalk :: Page_s2_to_Kobayashi_Eq4_1_gamma_E2 | metric=16/45 (tol=16/45) 
+  [PASS] M1_Crosswalk :: Page_s2_to_Kobayashi_EqE6_DSW_E | metric=2/(45*pi) (tol=2/(45*pi)) 
+  [PASS] M1_Crosswalk :: Page_s2_to_Kobayashi_EqE7_DSW_I | metric=1/(10*pi) (tol=1/(10*pi)) 
+  [PASS] M1_Crosswalk :: BM_Eq32_to_Kobayashi_Eq4_2_factor4_reconciled | metric=4 (tol=4 (Q_E = -I_B/2)) 
+  [PASS] M1_QuadrupoleConfigs :: Configs_A_to_E_exact_Schw_and_Ext_prefactors | metric=A:32/5, B:2/5, C:128/5, D:16/5, E:0 (tol=all exact) 
+  [PASS] M1_StrutAudit :: Fermi_virial_strut_trace_on_axis_zero_and_off_axis_O_M_over_r0 | metric=trans=0, rad_az_trace=-3*G_p*M_p*d_p**2*m0_p/r0_p**3, rel_h00=3*G_p*M_p/r0_p (tol=exact O(M/r0) monopole shift) 
+
+=== MODULE 2: DIRECT NUMERICAL TEUKOLSKY RADIAL ODE SOLVER, LIMITS & IR DOMAIN ===
+  [PASS] M2_Analytics :: hypergeometric_Euler_Pfaff_and_Gamma_identities | metric=2.5512e-81 (tol=< 1e-70) 
+  [PASS] M2_Analytics :: Gamma_Stirling_delta_cancellation_80dps | metric=2.1084e-81 (tol=< 1e-70) 
+  [PASS] M2_Analytics :: Starobinsky_TP419_s_universality_and_regularized_m0_ODE | metric=s_univ=5.398e-79, m0_res=2.159e-78 (tol=< 1e-50, < 1e-70) 
+  [PASS] M2_StaticODE :: all_spins_incl_strict_chi1_ODE_vs_2F1_Whittaker | metric=4.6643e-82 (tol=< 1e-70) 70 solves
+  [PASS] M2_StaticODE :: all_spins_incl_strict_chi1_ImK_extracted | metric=1.5046e-82 (tol=< 1e-70) 
+  [PASS] M2_StaticODE :: all_spins_incl_strict_chi1_ReK_vanishes_Love_zero | metric=4.3767e-82 (tol=< 1e-70) 
+  [PASS] M2_FiniteODE :: Wronskian_conservation_across_all_57_finite_omega_solves | metric=1.8859e-34 (tol=< 1e-18) 57 ODE solves
+  [PASS] M2_FiniteODE :: Page_match_at_wM_1e-6_matches_O(wM)_physics | metric=6.3198e-6 (tol=< 1e-5 (physical O(wM))) 
+  [PASS] M2_FiniteODE :: direct_ODE_vs_Page_at_wM_1e-11_below_1e-10 | metric=6.28319e-11 (tol=< 1e-10) 
+  [PASS] M2_FiniteODE :: independent_scipy_BDF_s2l2m2_chi_and_omega_continuity | metric=chi_diff=5.541e-06, w_diff=6.348e-06 (tol=< 1e-5, < 1e-4) 
+  [PASS] M2_NHEK :: CGZ_1606.08505_Fig2_alpha_s0_l2_m2 | metric=1.891916938357497 (tol=1.8919169 +/- 1e-7) 
+  [PASS] M2_NHEK :: NHEK_oscillatory_s1l1m1_and_s2l2m2_vs_DSW_real | metric=d^2(1,1,1)=-0.147391553785, d^2(2,2,2)=-4.20630962431 (tol=< 0 (NHEK) vs (l+1/2)^2 > 0 (DSW)) 
+  [PASS] M2_NHEK :: NHEK_critical_frequencies_all_strictly_above_static_w0 | metric=0.482612 (tol=> 0.48 > 0) 
+  [PASS] M2_NHEK :: commuting_limit_chi1_vs_1minus1e-8_at_w1e-6_m_neq_0 | metric=2.5e-8 (tol=< 1e-6) 
+  [PASS] M2_NHEK :: m0_Ohmic_slope_noncommutativity_eps2l_vs_w2l | metric=w_first=1.422e-15, chi_first=1.422e-15 (tol=super-Ohmic O(w^2) at chi=1) 
+  [PASS] M2_Domain :: ergosphere_r0_lt_rergo_forces_Omega_lab_gt_0_breaking_Iminus_decoupling | metric=g_tt=0.17647, Omega_lab in (0.10984, 0.34528) (tol=Omega_min > 0) 
+  [PASS] M2_Domain :: s0_l0_monopole_chi1_C_inf_exceeds_C_KG_above_1_plus_sqrt2_M | metric=r_crit=2.4142136M, C_inf(5M)=2.4615 > C_KG(5M)=0.30769 (tol=exact crossover (1+sqrt(2))M) 
+  [PASS] M2_FiniteR0 :: scalar_on_axis_multipole_sum_vs_GW_Eq113 | metric=1.1158e-59 (tol=< 1e-55) 
+  [PASS] M2_FiniteR0 :: scalar_chi0_equatorial_eq_on_axis_isotropy | metric=0.0 (tol=< 1e-40) 
+  [PASS] M2_FiniteR0 :: EM_Schw_multipole_sum_vs_GW_Eq151 | metric=2.0126e-80 (tol=< 1e-55) 
+
+=== MODULE 3: ALL 6 MANDATORY LIMITING CASES & SCHWARZIAN EFT AUDIT ===
+  [PASS] M3_Limit1_Schw :: azimuthal_m_isotropy_R_lm_chi_to_0 | metric=1.5659e-49 (tol=< 1e-45) 
+  [PASS] M3_Limit1_Schw :: GW_Eq151_to_Eq152_far_zone | metric=1.0e-12 (tol=< 1e-11) 
+  [PASS] M3_Limit2_Meissner :: symbolic_Eq150_series_matches_Eq155_exact | metric=0 (tol=0) O(eps^3)/O(eps^2)=1
+  [PASS] M3_Limit2_Meissner :: numerical_Eq150_vs_Eq155_over_60_digits | metric=3.5532e-66 (tol=< 1e-62) 
+  [PASS] M3_Limit3_RN :: BiggsTrezzi_Delta3_exact_spin_gap_cutoff_E_lt_Eb | metric=all 0 (tol=0 for E < E_b) 
+  [PASS] M3_Limit3_RN :: BiggsTrezzi_Delta3_asymptotic_beta^-5_and_leading_QG_corr | metric=dev@1e16=2.2214e-8, coeff_err=7.4048e-9 (tol=< 1e-7) 
+  [PASS] M3_Limit3_RN :: BiggsTrezzi_strict_quantum_suppression_above_gap | metric=True (tol=True) 
+  [PASS] M3_Limit3_RN :: RN_beta_scaling_contrast_Delta3_vs_Delta2_vs_Delta1 | metric=BT(D=3)=-5.0, Li(D=2)=-3.0, LMW(D=1)=-1.0 (tol=-5, -3, -1) 
+  [PASS] M3_Limit4_ExtKerr :: extremal_Kerr_m_neq_0_enhancement_ratios_50digits | metric=2.5e-60 (tol=< 1e-55) R(1,1)=pi, R(2,1)=pi/4, R(2,2)=8*pi
+  [PASS] M3_Limit4_Schwarzian :: Christodoulou_Ruffini_CSch_and_Krot_exact_symbolic | metric=C_Sch=2*G_cr**2*M0_cr**3, K_rot=4*G_cr**2*M0_cr**3, Omega_H=1/(2*G_cr*M0_cr) (tol=K_rot = 2 C_Sch) 
+  [PASS] M3_Limit4_Schwarzian :: Kerr_Schwarzian_U1_Ei0_Delta2_m1 | metric=m>0 rel_QG=2.5e-21, m<0=0.0 (tol=m>0 unblocked, m<0 blocked) 
+  [PASS] M3_Limit4_Schwarzian :: Kerr_Schwarzian_U1_Ei0_Delta3_m1 | metric=m>0 rel_QG=3.75e-20, m<0=0.0 (tol=m>0 unblocked, m<0 blocked) 
+  [PASS] M3_Limit4_Schwarzian :: Kerr_Schwarzian_U1_Ei0_Delta3_m2 | metric=m>0 rel_QG=4.375e-41, m<0=0.0 (tol=m>0 unblocked, m<0 blocked) 
+  [PASS] M3_Limit4_Schwarzian :: Kerr_Schwarzian_m_neg_kinematic_threshold | metric=below=0.0, above=1.03593e-37389345941 (tol=0 below, >0 above) 
+  [PASS] M3_Limit4_Schwarzian :: Kerr_Schwarzian_recovers_KMS_coth_at_large_Ei | metric=1.052e-21 (tol=< 1e-18) 
+  [PASS] M3_Limit4_Schwarzian :: O_epsQ_c_shift_model_dependence_JT_vs_Kerr_DeltaS | metric=JT:(+1/4,+15/4,0) vs Kerr:(-1/2,+5/2,-5/2) (tol=exact model-dependence verified) 
+  [PASS] M3_Limit4_Schwarzian :: spontaneous_superradiance_tau_SR_much_shorter_than_Ebrk_inv | metric=tau_SR=4.9256s << E_brk^-1=8.2232e+73s (tol=2605.23880 Sec.1 fn.5 verified) 
+  [PASS] M3_Limit5_Rindler :: near_horizon_C_and_Gamma_tau_vs_GW_Eq156_WGDC_Eq1_over_60_digits | metric=9.375e-72 (tol=< 1e-65) 
+  [PASS] M3_Limit6_Minkowski :: M_to_0_flat_limit_vanishing_all_s012 | metric=all M^(2l+1) -> 0 (tol=exact slopes 1, 3, 5) 
+
+=== MODULE 4: CONSISTENCY, CONVENTION COMPARISONS, 2+1D ACOUSTIC HORIZONS & ESTIMATES ===
+  [PASS] M4_Superradiance :: Fejer_H_minus_concentration_at_m_OmegaH | metric=rel_err=1.8129e-04 (tol=< 2e-3) 
+  [PASS] M4_Superradiance :: Wronskian_conservation_and_R2_gt_1_direct_ODE | metric=4.2964e-35 (tol=< 1e-18) peak s=2 amp=48.168751%
+  [PASS] M4_Positivity :: Unruh_Wightman_Lindblad_positivity_all_bands | metric=min_H=0.0, min_tot=0.0 (tol=>= 0) 336 grid points
+  [PASS] M4_HWZ_TUR :: HWZ_delta2S_equals_2_Seraj_Eq5_23_shear_rate | metric=0 (tol=0) 
+  [PASS] M4_HWZ_TUR :: HWZ_second_law_and_excess_variance_TUR_all_grid | metric=min(<N_ent>*RelVar_sym)=4.0 (tol=>= 4 (16x 2605.26214)) 
+  [PASS] M4_HWZ_TUR :: GYH_2605.26214_Eq10_binomial2_smooth_cut_and_16x_MI_bound | metric=Nent/NGYH=4, cut_1/sig2_ratio=100, MI_margin=2.53e-5 (tol=exact 4/<N_ent> & >4(1-I/2)) 
+  [PASS] M4_HWZ_TUR :: FahnPesci_2605.19588_Eq5_integral_comparison | metric=integral=0.02429801*C*kappa vs Eq5_RHS=0.048596019*C*kappa (tol=exact 1/2 ratio comparison) 
+  [PASS] M4_HWZ_TUR :: quadratic_Schwarzian_regulates_kappa0_and_matches_exact_Kerr | metric=3.75e-13 (tol=< 1e-11) 
+  [PASS] M4_ABH_2608 :: draining_bathtub_Eq6_9_plus_tail_vs_Eq6_31_80digits | metric=1.0795e-78 (tol=< 1e-75) 
+  [PASS] M4_ABH_2608 :: draining_bathtub_intermediate_powers_purely_real | metric=6.747e-80 (tol=< 1e-75) 
+  [PASS] M4_ABH_2608 :: draining_bathtub_m2_l1_equals_minus_pi_coth_pi | metric=0.0 (tol=< 1e-78) 
+  [PASS] M4_ABH_2608 :: acoustic_2p1D_global_eq_local_and_real_dipole_1_over_4pi_eq_1_over_32 | metric=gl_err=2.574e-85, coeff_diff=2.636e-82 (tol=< 1e-70) 
+  [PASS] M4_ABH_2608 :: acoustic_2p1D_m1_ambient_thermal_logarithmic_growth_Filon_quadrature | metric=decade_diff=23.025853 vs T_amb*ln10=23.025851 (tol=< 1e-3 rel diff (zero warnings)) 
+  [PASS] M4_Estimates :: reconciled_TableA_ConfigD_and_ConfigA_and_TableB_1_over_4pi_estimates | metric=10Msun_ref=2.88445e-7, CfgA=5.7689e-7, BEC=0.0486034, He4=78.1341 (tol=exact reconciled Table A & B figures) 
+
+===========================================================================
+SUMMARY: 96 / 96 checks PASSED (0 failed, 0 skipped) in 179.57s
+Telemetry written to: logs/verification_results.json
+ALL VERIFICATION CHECKS PASSED WITH ZERO SKIPPED/RELAXED ASSERTIONS.
+===========================================================================
